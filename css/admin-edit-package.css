@@ -5,9 +5,8 @@
 .edit-package-section {
     min-height: 80vh;
     padding: 50px 20px;
-    background: #f5f7fa;
+    background: #f8fafc;
 }
-
 
 .edit-package-container {
     max-width: 800px;
@@ -24,17 +23,16 @@
     margin-bottom: 30px;
 }
 
-
 .page-heading h1 {
     margin: 0 0 10px;
     font-size: 32px;
-    color: #222;
+    color: #2563eb;
+    font-weight: 700;
 }
-
 
 .page-heading p {
     margin: 0;
-    color: #666;
+    color: #64748b;
     font-size: 16px;
 }
 
@@ -44,10 +42,10 @@
 ========================================= */
 
 .edit-package-card {
-    background: white;
+    background: #ffffff;
     padding: 35px;
-    border-radius: 12px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
 }
 
 
@@ -59,45 +57,43 @@
     margin-bottom: 22px;
 }
 
-
 .form-group label {
     display: block;
     margin-bottom: 8px;
-    color: #333;
+    color: #334155;
     font-size: 15px;
     font-weight: 600;
 }
-
 
 .form-group input,
 .form-group textarea {
     width: 100%;
     box-sizing: border-box;
-    padding: 12px 14px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+    padding: 13px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
     font-size: 15px;
     font-family: inherit;
     outline: none;
+    background: #ffffff;
+    color: #334155;
+    transition: 0.2s ease;
 }
-
 
 .form-group input:focus,
 .form-group textarea:focus {
-    border-color: #007bff;
-    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.1);
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
 }
-
 
 .form-group textarea {
     resize: vertical;
 }
 
-
 .form-group small {
     display: block;
     margin-top: 7px;
-    color: #777;
+    color: #64748b;
     font-size: 13px;
 }
 
@@ -110,20 +106,18 @@
     margin-bottom: 25px;
 }
 
-
 .current-image p {
     margin-bottom: 10px;
     font-weight: 600;
-    color: #333;
+    color: #334155;
 }
-
 
 .current-image img {
     width: 180px;
     height: 120px;
     object-fit: cover;
     border-radius: 8px;
-    border: 1px solid #ddd;
+    border: 1px solid #cbd5e1;
 }
 
 
@@ -137,40 +131,37 @@
     margin-top: 30px;
 }
 
-
 .update-btn,
 .cancel-btn {
     padding: 12px 22px;
-    border-radius: 6px;
+    border-radius: 8px;
     font-size: 15px;
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
     border: none;
+    transition: 0.2s ease;
 }
-
 
 .update-btn {
-    background: #007bff;
-    color: white;
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: #ffffff !important;
 }
-
 
 .update-btn:hover {
-    background: #0056b3;
+    opacity: 0.9;
+    transform: translateY(-1px);
 }
 
-
 .cancel-btn {
-    background: #6c757d;
-    color: white;
+    background: #64748b;
+    color: #ffffff !important;
     display: inline-flex;
     align-items: center;
 }
 
-
 .cancel-btn:hover {
-    background: #545b62;
+    background: #475569;
 }
 
 
@@ -179,24 +170,25 @@
 ========================================= */
 
 .success-message {
-    background: #d1e7dd;
-    color: #0f5132;
+    background: #dcfce7;
+    color: #166534;
     padding: 14px 18px;
-    border-radius: 6px;
+    border-radius: 8px;
     margin-bottom: 20px;
     text-align: center;
     font-weight: 600;
+    border: 1px solid #86efac;
 }
 
-
 .error-message {
-    background: #f8d7da;
-    color: #842029;
+    background: #fee2e2;
+    color: #991b1b;
     padding: 14px 18px;
-    border-radius: 6px;
+    border-radius: 8px;
     margin-bottom: 20px;
     text-align: center;
     font-weight: 600;
+    border: 1px solid #fca5a5;
 }
 
 
@@ -210,21 +202,17 @@
         padding: 30px 15px;
     }
 
-
     .edit-package-card {
         padding: 25px 20px;
     }
-
 
     .page-heading h1 {
         font-size: 26px;
     }
 
-
     .form-buttons {
         flex-direction: column;
     }
-
 
     .update-btn,
     .cancel-btn {
@@ -232,5 +220,4 @@
         justify-content: center;
         box-sizing: border-box;
     }
-
 }

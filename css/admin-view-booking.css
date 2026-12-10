@@ -1,357 +1,324 @@
-<?php
+/* =========================================
+   ADMIN VIEW BOOKING PAGE
+========================================= */
 
-session_start();
+.bookings-section {
+    min-height: calc(100vh - 140px);
+    padding: 50px 20px;
+    background: #f8fafc;
+    box-sizing: border-box;
+}
 
-include "../config/database.php";
-
-// Check admin login
-if (!isset($_SESSION['admin_id'])) {
-    header("Location: login.php");
-    exit();
+.bookings-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
 }
 
 
-// ================= CHECK BOOKING ID =================
+/* =========================================
+   PAGE HEADING
+========================================= */
 
-if (!isset($_GET['id']) || empty($_GET['id'])) {
-    header("Location: bookings.php");
-    exit();
+.bookings-section .page-title {
+    margin-bottom: 30px;
 }
 
-$booking_id = intval($_GET['id']);
-
-
-// ================= GET BOOKING =================
-
-$sql = "SELECT * FROM bookings WHERE id = ?";
-
-$stmt = mysqli_prepare($conn, $sql);
-
-mysqli_stmt_bind_param(
-    $stmt,
-    "i",
-    $booking_id
-);
-
-mysqli_stmt_execute($stmt);
-
-$result = mysqli_stmt_get_result($stmt);
-
-$booking = mysqli_fetch_assoc($result);
-
-mysqli_stmt_close($stmt);
-
-
-// ================= CHECK BOOKING =================
-
-if (!$booking) {
-    header("Location: bookings.php");
-    exit();
+.bookings-section .page-title h1 {
+    margin: 0 0 8px;
+    font-size: 32px;
+    color: #2563eb !important;
+    font-weight: 700;
 }
 
-?>
+.bookings-section .page-title p {
+    margin: 0;
+    color: #64748b;
+    font-size: 16px;
+}
 
-<!DOCTYPE html>
-<html lang="en">
 
-<head>
+/* =========================================
+   BOOKING DETAILS CARD
+========================================= */
 
-    <meta charset="UTF-8">
+.booking-details-box {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 30px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+}
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
 
-    <title>Booking Details - Tourism Management System</title>
+/* =========================================
+   DETAIL ROW
+========================================= */
 
-    <link rel="stylesheet" href="../css/style.css">
+.booking-details-box .detail-row {
+    width: 100% !important;
 
-    <link rel="stylesheet" href="../css/admin-bookings.css">
+    display: grid !important;
 
-    <link rel="stylesheet" href="../css/admin-view-booking.css">
+    grid-template-columns: 220px minmax(0, 1fr) !important;
 
-</head>
+    align-items: center;
 
-<body>
+    column-gap: 25px;
 
+    padding: 16px 0;
 
-<!-- ================= NAVBAR ================= -->
+    border-bottom: 1px solid #e2e8f0;
 
-<header>
+    box-sizing: border-box;
+}
 
-    <nav class="admin-navbar">
+.booking-details-box .detail-row:last-of-type {
+    border-bottom: none;
+}
 
-        <div class="admin-logo">
-            Tourism<span>MS</span>
-        </div>
 
-        <div class="admin-right">
+/* =========================================
+   DETAIL LABEL
+========================================= */
 
-            <a href="dashboard.php" class="dashboard-btn">
-                Dashboard
-            </a>
+.booking-details-box .detail-label {
+    width: auto !important;
 
-            <a href="bookings.php" class="users-btn">
-                Bookings
-            </a>
+    color: #334155;
 
-            <a href="logout.php" class="admin-logout">
-                Logout
-            </a>
+    font-size: 15px;
 
-        </div>
+    font-weight: 700;
 
-    </nav>
+    line-height: 1.5;
+}
 
-</header>
 
+/* =========================================
+   DETAIL VALUE
+========================================= */
 
+.booking-details-box .detail-value {
+    width: auto !important;
 
-<!-- ================= BOOKING DETAILS ================= -->
+    min-width: 0;
 
-<section class="bookings-section">
+    color: #475569;
 
-    <div class="bookings-container">
+    font-size: 15px;
 
-        <div class="page-title">
+    line-height: 1.6;
 
-            <h1>Booking Details</h1>
+    word-break: break-word;
+}
 
-            <p>
-                Complete information about this tour booking.
-            </p>
+.booking-details-box .detail-row:first-child .detail-value {
+    color: #2563eb;
 
-        </div>
+    font-weight: 700;
+}
 
 
-        <!-- ================= DETAILS BOX ================= -->
+/* =========================================
+   BOOKING DATE
+========================================= */
 
-        <div class="booking-details-box">
+.booking-details-box .detail-row:last-of-type .detail-value {
+    color: #475569;
+}
 
 
-            <!-- Booking ID -->
+/* =========================================
+   BACK BUTTON
+========================================= */
 
-            <div class="detail-row">
+.details-actions {
+    margin-top: 30px;
 
-                <div class="detail-label">
-                    Booking ID
-                </div>
+    padding-top: 20px;
 
-                <div class="detail-value">
-                    <?php
-                    echo $booking['id'];
-                    ?>
-                </div>
+    border-top: 1px solid #e2e8f0;
+}
 
-            </div>
+.back-bookings-btn {
+    display: inline-block;
 
+    padding: 12px 20px;
 
-            <!-- Package Name -->
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #0ea5e9
+        );
 
-            <div class="detail-row">
+    color: #ffffff !important;
 
-                <div class="detail-label">
-                    Package Name
-                </div>
+    text-decoration: none;
 
-                <div class="detail-value">
+    border-radius: 8px;
 
-                    <?php
-                    echo htmlspecialchars(
-                        $booking['package_name']
-                    );
-                    ?>
+    font-size: 15px;
 
-                </div>
+    font-weight: 600;
 
-            </div>
+    transition: 0.2s ease;
+}
 
+.back-bookings-btn:hover {
+    opacity: 0.9;
 
-            <!-- Customer Name -->
+    transform: translateY(-1px);
+}
 
-            <div class="detail-row">
 
-                <div class="detail-label">
-                    Customer Name
-                </div>
+/* =========================================
+   NAVBAR
+========================================= */
 
-                <div class="detail-value">
+.admin-navbar {
+    width: 100%;
 
-                    <?php
-                    echo htmlspecialchars(
-                        $booking['name']
-                    );
-                    ?>
+    min-height: 75px;
 
-                </div>
+    padding: 0 6%;
 
-            </div>
+    box-sizing: border-box;
 
+    display: flex;
 
-            <!-- Email -->
+    align-items: center;
 
-            <div class="detail-row">
+    justify-content: space-between;
 
-                <div class="detail-label">
-                    Email Address
-                </div>
+    background: #ffffff;
 
-                <div class="detail-value">
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+}
 
-                    <?php
-                    echo htmlspecialchars(
-                        $booking['email']
-                    );
-                    ?>
+.admin-logo {
+    font-size: 28px;
 
-                </div>
+    font-weight: 700;
 
-            </div>
+    color: #1e293b;
+}
 
+.admin-logo span {
+    color: #2563eb;
+}
 
-            <!-- Phone -->
+.admin-right {
+    display: flex;
 
-            <div class="detail-row">
+    align-items: center;
 
-                <div class="detail-label">
-                    Phone Number
-                </div>
+    gap: 12px;
+}
 
-                <div class="detail-value">
+.admin-right a {
+    text-decoration: none;
 
-                    <?php
-                    echo htmlspecialchars(
-                        $booking['phone']
-                    );
-                    ?>
+    padding: 9px 16px;
 
-                </div>
+    border-radius: 6px;
 
-            </div>
+    font-weight: 600;
+}
 
+.dashboard-btn {
+    background: #2563eb;
 
-            <!-- Travel Date -->
+    color: #ffffff !important;
+}
 
-            <div class="detail-row">
+.users-btn {
+    background: #0ea5e9;
 
-                <div class="detail-label">
-                    Travel Date
-                </div>
+    color: #ffffff !important;
+}
 
-                <div class="detail-value">
+.admin-logout {
+    background: #ef4444;
 
-                    <?php
-                    echo htmlspecialchars(
-                        $booking['travel_date']
-                    );
-                    ?>
+    color: #ffffff !important;
+}
 
-                </div>
 
-            </div>
+/* =========================================
+   FOOTER
+========================================= */
 
+footer {
+    text-align: center;
 
-            <!-- Persons -->
+    padding: 20px;
 
-            <div class="detail-row">
+    background: #ffffff;
 
-                <div class="detail-label">
-                    Number of Persons
-                </div>
+    color: #64748b;
 
-                <div class="detail-value">
+    border-top: 1px solid #e2e8f0;
+}
 
-                    <?php
-                    echo htmlspecialchars(
-                        $booking['persons']
-                    );
-                    ?>
 
-                </div>
+/* =========================================
+   RESPONSIVE
+========================================= */
 
-            </div>
+@media (max-width: 700px) {
 
+    .bookings-section {
+        padding: 30px 15px;
+    }
 
-            <!-- Message -->
+    .bookings-section .page-title h1 {
+        font-size: 26px;
+    }
 
-            <div class="detail-row">
+    .booking-details-box {
+        padding: 20px;
+    }
 
-                <div class="detail-label">
-                    Message
-                </div>
+    .booking-details-box .detail-row {
+        display: grid !important;
 
-                <div class="detail-value">
+        grid-template-columns: 1fr !important;
 
-                    <?php
+        row-gap: 6px;
 
-                    echo !empty($booking['message'])
-                        ? htmlspecialchars(
-                            $booking['message']
-                        )
-                        : "No message";
+        column-gap: 0;
 
-                    ?>
+        align-items: start;
+    }
 
-                </div>
+    .booking-details-box .detail-label,
+    .booking-details-box .detail-value {
+        width: 100% !important;
+    }
 
-            </div>
+    .admin-navbar {
+        flex-direction: column;
 
+        gap: 15px;
 
-            <!-- Booking Date -->
+        padding: 20px;
+    }
 
-            <div class="detail-row">
+    .admin-right {
+        flex-wrap: wrap;
 
-                <div class="detail-label">
-                    Booking Date
-                </div>
+        justify-content: center;
+    }
 
-                <div class="detail-value">
+    .back-bookings-btn {
+        width: 100%;
 
-                    <?php
-                    echo htmlspecialchars(
-                        $booking['booking_date']
-                    );
-                    ?>
+        box-sizing: border-box;
 
-                </div>
+        text-align: center;
+    }
 
-            </div>
-
-
-            <!-- ================= BACK BUTTON ================= -->
-
-            <div class="details-actions">
-
-                <a
-                    href="bookings.php"
-                    class="back-bookings-btn"
-                >
-                    ← Back to Bookings
-                </a>
-
-            </div>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- ================= FOOTER ================= -->
-
-<footer>
-
-    <p>
-        © 2026 Tourism Management System. All Rights Reserved.
-    </p>
-
-</footer>
-
-
-</body>
-
-</html>
+}

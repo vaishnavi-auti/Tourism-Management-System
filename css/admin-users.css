@@ -1,66 +1,71 @@
-/* ================= ADMIN USERS ================= */
+/* ================================
+   ADMIN USERS PAGE
+================================ */
 
 .users-section {
-    padding: 40px 0 60px;
-    min-height: 70vh;
+    padding: 50px 20px;
+    background: #f8fafc;
+    min-height: calc(100vh - 140px);
 }
 
-
 .users-container {
-    width: 94%;
-    max-width: 1250px;
+    max-width: 1450px;
     margin: auto;
 }
 
 
-/* ================= PAGE TITLE ================= */
+/* ================================
+   PAGE TITLE
+================================ */
 
-.page-title {
-    margin-bottom: 25px;
+.users-section .page-title {
+    margin-bottom: 30px;
 }
 
-
-.page-title h1 {
+.users-section .page-title h1 {
     margin: 0 0 8px;
-    color: #2563eb;
-    font-size: 30px;
+    color: #2563eb !important;
+    font-size: 32px;
     font-weight: 700;
 }
 
-
-.page-title p {
+.users-section .page-title p {
     margin: 0;
     color: #64748b;
-    font-size: 15px;
+    font-size: 16px;
 }
 
 
-/* ================= SEARCH ================= */
+/* ================================
+   SEARCH
+================================ */
 
 .search-box {
+    background: #ffffff;
+    padding: 20px;
     margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.08);
 }
-
 
 .search-box form {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     flex-wrap: wrap;
 }
 
-
 .search-box input {
-    width: 100%;
-    max-width: 380px;
+    flex: 1;
+    width: auto;
+    max-width: none;
     padding: 12px 15px;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
     outline: none;
-    font-size: 14px;
+    font-size: 15px;
     box-sizing: border-box;
 }
-
 
 .search-box input:focus {
     border-color: #2563eb;
@@ -68,55 +73,63 @@
 }
 
 
-/* ================= SEARCH BUTTON ================= */
+/* ================================
+   SEARCH BUTTON
+================================ */
 
 .search-btn {
-    padding: 12px 20px;
+    padding: 12px 22px;
     border: none;
     border-radius: 8px;
-    background: #2563eb;
-    color: #ffffff;
-    font-size: 14px;
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #0ea5e9
+    );
+    color: #ffffff !important;
+    font-size: 15px;
     font-weight: 600;
     cursor: pointer;
     transition: 0.2s ease;
 }
 
-
 .search-btn:hover {
-    background: #1d4ed8;
+    opacity: 0.9;
 }
 
 
-/* ================= CLEAR BUTTON ================= */
+/* ================================
+   CLEAR BUTTON
+================================ */
 
 .clear-btn {
-    padding: 11px 18px;
+    padding: 12px 20px;
     border-radius: 8px;
     background: #64748b;
-    color: #ffffff;
+    color: #ffffff !important;
     text-decoration: none;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 600;
+    transition: 0.2s ease;
 }
-
 
 .clear-btn:hover {
     background: #475569;
 }
 
 
-/* ================= USERS TABLE ================= */
+/* ================================
+   USERS TABLE
+================================ */
 
 .users-table-box {
     width: 100%;
     background: #ffffff;
-    border-radius: 14px;
+    border-radius: 12px;
     overflow-x: auto;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+    border: none;
 }
-
 
 .users-table-box table {
     width: 100%;
@@ -125,75 +138,74 @@
 }
 
 
-/* ================= TABLE HEADER ================= */
+/* ================================
+   TABLE HEADER
+================================ */
 
 .users-table-box th {
-    padding: 16px 15px;
+    padding: 15px 14px;
     background: linear-gradient(
         135deg,
         #2563eb,
         #0ea5e9
     );
     color: #ffffff;
-    font-size: 13px;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 600;
     text-align: left;
     white-space: nowrap;
 }
 
 
-/* ================= TABLE DATA ================= */
+/* ================================
+   TABLE DATA
+================================ */
 
 .users-table-box td {
-    padding: 16px 15px;
+    padding: 14px;
     color: #475569;
     font-size: 14px;
     border-bottom: 1px solid #e2e8f0;
     vertical-align: middle;
 }
 
-
 .users-table-box tbody tr {
     transition: 0.2s ease;
 }
-
 
 .users-table-box tbody tr:hover {
     background: #eff6ff;
 }
 
 
-/* ================= COLUMN WIDTH ================= */
+/* ================================
+   COLUMN WIDTH
+================================ */
 
 .users-table-box th:nth-child(1),
 .users-table-box td:nth-child(1) {
     width: 60px;
 }
 
-
 .users-table-box th:nth-child(2),
 .users-table-box td:nth-child(2) {
     min-width: 150px;
 }
-
 
 .users-table-box th:nth-child(3),
 .users-table-box td:nth-child(3) {
     min-width: 230px;
 }
 
-
 .users-table-box th:nth-child(4),
 .users-table-box td:nth-child(4) {
     min-width: 130px;
 }
 
-
 .users-table-box th:nth-child(5),
 .users-table-box td:nth-child(5) {
     min-width: 180px;
 }
-
 
 .users-table-box th:nth-child(6),
 .users-table-box td:nth-child(6) {
@@ -201,7 +213,9 @@
 }
 
 
-/* ================= USER ID ================= */
+/* ================================
+   USER ID
+================================ */
 
 .users-table-box td:first-child {
     color: #2563eb;
@@ -209,7 +223,9 @@
 }
 
 
-/* ================= USER NAME ================= */
+/* ================================
+   USER NAME
+================================ */
 
 .users-table-box td:nth-child(2) {
     color: #1e293b;
@@ -217,20 +233,24 @@
 }
 
 
-/* ================= EMAIL ================= */
+/* ================================
+   EMAIL
+================================ */
 
 .users-table-box td:nth-child(3) {
     color: #475569;
 }
 
 
-/* ================= VIEW BUTTON ================= */
+/* ================================
+   VIEW BUTTON
+================================ */
 
-.view-btn {
+.users-table-box .view-btn {
     display: inline-block;
-    padding: 8px 15px;
+    padding: 8px 14px;
     margin-right: 5px;
-    background: #0ea5e9;
+    background: #0ea5e9 !important;
     color: #ffffff !important;
     text-decoration: none;
     border-radius: 6px;
@@ -239,18 +259,19 @@
     transition: 0.2s ease;
 }
 
-
-.view-btn:hover {
-    background: #0284c7;
+.users-table-box .view-btn:hover {
+    background: #0284c7 !important;
 }
 
 
-/* ================= DELETE BUTTON ================= */
+/* ================================
+   DELETE BUTTON
+================================ */
 
-.delete-btn {
+.users-table-box .delete-btn {
     display: inline-block;
-    padding: 8px 15px;
-    background: #ef4444;
+    padding: 8px 14px;
+    background: #ef4444 !important;
     color: #ffffff !important;
     text-decoration: none;
     border-radius: 6px;
@@ -259,54 +280,58 @@
     transition: 0.2s ease;
 }
 
-
-.delete-btn:hover {
-    background: #dc2626;
+.users-table-box .delete-btn:hover {
+    background: #dc2626 !important;
 }
 
 
-/* ================= EMPTY RESULT ================= */
+/* ================================
+   EMPTY RESULT
+================================ */
 
-.no-users {
+.users-table-box .no-users {
     text-align: center !important;
-    padding: 35px !important;
+    padding: 40px !important;
     color: #64748b !important;
+    font-size: 15px;
 }
 
 
-/* ================= MOBILE ================= */
+/* ================================
+   MOBILE
+================================ */
 
 @media (max-width: 700px) {
 
+    .users-section {
+        padding: 30px 15px;
+    }
+
     .users-container {
-        width: 94%;
+        width: 100%;
     }
 
-
-    .page-title h1 {
-        font-size: 25px;
+    .users-section .page-title h1 {
+        font-size: 26px;
     }
-
 
     .search-box form {
+        flex-direction: column;
         align-items: stretch;
     }
 
-
     .search-box input {
-        max-width: 100%;
+        width: 100%;
     }
-
 
     .search-btn,
     .clear-btn {
+        width: 100%;
         text-align: center;
     }
-
 
     .users-table-box th,
     .users-table-box td {
         padding: 12px;
     }
-
 }

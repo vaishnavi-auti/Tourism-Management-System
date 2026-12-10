@@ -8,8 +8,8 @@
 
     background-image:
         linear-gradient(
-            rgba(0, 0, 0, 0.55),
-            rgba(0, 0, 0, 0.55)
+            rgba(15, 23, 42, 0.58),
+            rgba(15, 23, 42, 0.58)
         ),
         url("../images/tourism.jpg");
 
@@ -22,16 +22,19 @@
 
     text-align: center;
 
-    color: white;
+    color: #ffffff;
 }
 
 .packages-header h1 {
     font-size: 48px;
     margin-bottom: 15px;
+    color: #ffffff;
+    font-weight: 700;
 }
 
 .packages-header p {
     font-size: 19px;
+    color: #e2e8f0;
 }
 
 
@@ -42,7 +45,7 @@
 .packages-section {
     padding: 70px 6%;
 
-    background: #f5fafa;
+    background: #f8fafc;
 
     text-align: center;
 }
@@ -50,15 +53,19 @@
 .packages-section h2 {
     font-size: 36px;
 
-    color: #222;
+    color: #1e293b;
 
     margin-bottom: 12px;
+
+    font-weight: 700;
 }
 
 .section-text {
-    color: #777;
+    color: #64748b;
 
     margin-bottom: 40px;
+
+    font-size: 16px;
 }
 
 
@@ -86,7 +93,7 @@
 ========================================= */
 
 .package-card {
-    background: white;
+    background: #ffffff;
 
     border-radius: 12px;
 
@@ -94,8 +101,10 @@
 
     text-align: left;
 
+    border: 1px solid #e2e8f0;
+
     box-shadow:
-        0 5px 20px rgba(0, 0, 0, 0.12);
+        0 5px 20px rgba(15, 23, 42, 0.08);
 
     transition: 0.3s ease;
 }
@@ -103,8 +112,10 @@
 .package-card:hover {
     transform: translateY(-8px);
 
+    border-color: #bfdbfe;
+
     box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.18);
+        0 10px 30px rgba(37, 99, 235, 0.15);
 }
 
 
@@ -146,21 +157,23 @@
 .package-content h3 {
     font-size: 24px;
 
-    color: #222;
+    color: #1e293b;
 
     margin-bottom: 8px;
+
+    font-weight: 700;
 }
 
 .package-location {
-    color: #009688;
+    color: #2563eb;
 
-    font-weight: bold;
+    font-weight: 700;
 
     margin-bottom: 12px;
 }
 
 .package-content > p:not(.package-location) {
-    color: #666;
+    color: #64748b;
 
     line-height: 1.6;
 
@@ -185,15 +198,17 @@
 }
 
 .package-info span {
-    color: #555;
+    color: #64748b;
 
     font-size: 14px;
 }
 
 .package-info strong {
-    color: #009688;
+    color: #0f766e;
 
     font-size: 20px;
+
+    font-weight: 700;
 }
 
 
@@ -212,21 +227,33 @@
 
     justify-content: center;
 
-    background: #009688;
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #0ea5e9
+        );
 
-    color: white;
+    color: #ffffff !important;
 
     text-decoration: none;
 
-    border-radius: 6px;
+    border-radius: 7px;
 
-    font-weight: bold;
+    font-weight: 600;
 
     transition: 0.3s ease;
 }
 
 .package-btn:hover {
-    background: #00796b;
+    background:
+        linear-gradient(
+            135deg,
+            #1d4ed8,
+            #0284c7
+        );
+
+    transform: translateY(-1px);
 }
 
 

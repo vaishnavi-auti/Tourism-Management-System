@@ -1,85 +1,260 @@
-/* Contact Messages Page */
+/* ================================
+   ADMIN CONTACT MESSAGES
+================================ */
 
 .messages-section {
-    padding: 50px 6%;
-    background: #f7fafa;
-    min-height: 75vh;
+    padding: 50px 20px;
+    background: #f8fafc;
+    min-height: calc(100vh - 140px);
 }
 
 .messages-container {
-    max-width: 1300px;
+    max-width: 1450px;
     margin: auto;
 }
 
-.page-title {
-    text-align: center;
+
+/* ================================
+   PAGE TITLE
+================================ */
+
+.messages-section .page-title {
     margin-bottom: 30px;
 }
 
-.page-title h1 {
-    font-size: 36px;
-    color: #222;
-    margin-bottom: 10px;
+.messages-section .page-title h1 {
+    font-size: 32px;
+    color: #2563eb !important;
+    margin: 0 0 8px;
+    font-weight: 700;
 }
 
-.page-title p {
-    color: #666;
+.messages-section .page-title p {
+    margin: 0;
+    color: #64748b;
     font-size: 16px;
 }
 
 
-/* Table */
+/* ================================
+   SEARCH
+================================ */
 
-.table-box {
-    background: white;
+.message-search {
+    background: #ffffff;
     padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.08);
+}
+
+.message-search form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.message-search input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+}
+
+.message-search input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.message-search button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #0ea5e9
+    );
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.message-search button:hover {
+    opacity: 0.9;
+}
+
+.clear-search {
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: #64748b;
+    color: #ffffff !important;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.clear-search:hover {
+    background: #475569;
+}
+
+
+/* ================================
+   TABLE BOX
+================================ */
+
+.messages-section .table-box {
+    background: #ffffff;
+    padding: 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
     overflow-x: auto;
 }
 
-table {
+
+/* ================================
+   TABLE
+================================ */
+
+.messages-section table {
     width: 100%;
+    min-width: 1100px;
     border-collapse: collapse;
-    min-width: 900px;
 }
 
-table th {
-    background: #009688;
-    color: white;
-    padding: 14px;
+
+/* ================================
+   TABLE HEADER
+================================ */
+
+.messages-section table th {
+    padding: 15px 14px;
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #0ea5e9
+    );
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
     text-align: left;
-}
-
-table td {
-    padding: 13px;
-    border-bottom: 1px solid #eee;
-    color: #444;
-}
-
-table tr:hover {
-    background: #f5f5f5;
+    white-space: nowrap;
 }
 
 
-/* Message Column */
+/* ================================
+   TABLE DATA
+================================ */
+
+.messages-section table td {
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #475569;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.messages-section table tbody tr {
+    transition: 0.2s ease;
+}
+
+.messages-section table tbody tr:hover {
+    background: #eff6ff;
+}
+
+
+/* ================================
+   MESSAGE COLUMN
+================================ */
 
 .message-column {
     max-width: 350px;
-    line-height: 1.5;
+    min-width: 250px;
+    line-height: 1.6;
+    color: #475569;
 }
 
 
-/* No Data */
+/* ================================
+   ID COLUMN
+================================ */
 
-.no-data {
-    text-align: center;
-    padding: 25px;
-    color: #777;
+.messages-section table td:first-child {
+    color: #2563eb;
+    font-weight: 700;
 }
 
 
-/* Admin Navbar */
+/* ================================
+   NAME
+================================ */
+
+.messages-section table td:nth-child(2) {
+    color: #1e293b;
+    font-weight: 600;
+}
+
+
+/* ================================
+   NO DATA
+================================ */
+
+.messages-section .no-data {
+    text-align: center !important;
+    padding: 40px !important;
+    color: #64748b !important;
+    font-size: 15px;
+}
+
+
+/* ================================
+   VIEW BUTTON
+================================ */
+
+.messages-section .view-btn {
+    display: inline-block;
+    padding: 8px 14px;
+    margin-right: 5px;
+    background: #0ea5e9 !important;
+    color: #ffffff !important;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.messages-section .view-btn:hover {
+    background: #0284c7 !important;
+}
+
+
+/* ================================
+   DELETE BUTTON
+================================ */
+
+.messages-section .delete-btn {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #ef4444 !important;
+    color: #ffffff !important;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.messages-section .delete-btn:hover {
+    background: #dc2626 !important;
+}
+
+
+/* ================================
+   ADMIN NAVBAR
+================================ */
 
 .admin-navbar {
     width: 100%;
@@ -91,18 +266,18 @@ table tr:hover {
     align-items: center;
     justify-content: space-between;
 
-    background: white;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
 }
 
 .admin-logo {
     font-size: 28px;
     font-weight: bold;
-    color: #222;
+    color: #1e293b;
 }
 
 .admin-logo span {
-    color: #009688;
+    color: #2563eb;
 }
 
 .admin-right {
@@ -115,31 +290,38 @@ table tr:hover {
     text-decoration: none;
     padding: 9px 16px;
     border-radius: 6px;
-    font-weight: bold;
+    font-weight: 600;
 }
 
+
+/* ================================
+   NAVBAR BUTTONS
+================================ */
+
 .dashboard-btn {
-    background: #009688;
-    color: white !important;
+    background: #2563eb;
+    color: #ffffff !important;
 }
 
 .users-btn {
-    background: #2196f3;
-    color: white !important;
+    background: #0ea5e9;
+    color: #ffffff !important;
 }
 
 .bookings-btn {
-    background: #673ab7;
-    color: white !important;
+    background: #0f766e;
+    color: #ffffff !important;
 }
 
 .admin-logout {
-    background: #e53935;
-    color: white !important;
+    background: #ef4444;
+    color: #ffffff !important;
 }
 
 
-/* Responsive */
+/* ================================
+   RESPONSIVE
+================================ */
 
 @media (max-width: 900px) {
 
@@ -155,13 +337,27 @@ table tr:hover {
     }
 }
 
+
 @media (max-width: 768px) {
 
     .messages-section {
-        padding: 40px 4%;
+        padding: 30px 15px;
     }
 
-    .page-title h1 {
-        font-size: 30px;
+    .messages-section .page-title h1 {
+        font-size: 26px;
+    }
+
+    .message-search form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .message-search input,
+    .message-search button,
+    .clear-search {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
     }
 }

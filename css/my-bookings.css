@@ -1,7 +1,11 @@
+/* =========================================
+   MY BOOKINGS PAGE
+========================================= */
+
 .bookings-section {
     min-height: calc(100vh - 140px);
-    padding: 50px 5%;
-    background: #f5fafa;
+    padding: 60px 5%;
+    background: #f8fafc;
 }
 
 .bookings-container {
@@ -9,75 +13,134 @@
     margin: auto;
 }
 
+
+/* =========================================
+   PAGE TITLE
+========================================= */
+
 .page-title {
     margin-bottom: 30px;
 }
 
 .page-title h1 {
     font-size: 35px;
-    color: #222;
+    color: #2563eb;
     margin-bottom: 8px;
+    font-weight: 700;
 }
 
 .page-title p {
-    color: #777;
+    color: #64748b;
+    font-size: 16px;
 }
+
+
+/* =========================================
+   TABLE BOX
+========================================= */
 
 .table-box {
     width: 100%;
-    background: white;
-    border-radius: 10px;
+
+    background: #ffffff;
+
+    border-radius: 12px;
+
     overflow-x: auto;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+
+    border: 1px solid #e2e8f0;
+
+    box-shadow:
+        0 5px 20px rgba(15, 23, 42, 0.08);
 }
+
+
+/* =========================================
+   TABLE
+========================================= */
 
 table {
     width: 100%;
+
     border-collapse: collapse;
+
     min-width: 1200px;
 }
 
 thead {
-    background: #009688;
-    color: white;
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #0ea5e9
+    );
+
+    color: #ffffff;
 }
 
 th,
 td {
     padding: 14px;
+
     text-align: left;
-    border-bottom: 1px solid #eee;
+
+    border-bottom: 1px solid #e2e8f0;
+
     white-space: nowrap;
 }
 
 th {
     font-size: 14px;
+
+    font-weight: 600;
 }
 
 td {
-    color: #555;
+    color: #475569;
+
     font-size: 14px;
 }
 
-tbody tr:hover {
-    background: #f5fafa;
+tbody tr {
+    transition: 0.2s ease;
 }
+
+tbody tr:hover {
+    background: #eff6ff;
+}
+
+
+/* =========================================
+   NO DATA
+========================================= */
 
 .no-data {
     text-align: center;
+
     padding: 30px;
-    color: #777;
+
+    color: #64748b;
 }
 
+
+/* =========================================
+   ACTIVE NAVIGATION
+========================================= */
+
 .nav-links .active {
-    color: #009688;
-    font-weight: bold;
+    color: #2563eb;
+
+    font-weight: 700;
 }
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
 
 @media (max-width: 700px) {
 
     .bookings-section {
-        padding: 35px 5%;
+        padding: 40px 5%;
     }
 
     .page-title h1 {

@@ -49,6 +49,14 @@ if (!$booking) {
     exit();
 }
 
+
+// ================= FORMAT BOOKING DATE =================
+
+$booking_date = date(
+    "d M Y, h:i A",
+    strtotime($booking['booking_date'])
+);
+
 ?>
 
 <!DOCTYPE html>
@@ -68,6 +76,8 @@ if (!$booking) {
     <link rel="stylesheet" href="../css/style.css">
 
     <link rel="stylesheet" href="../css/admin-bookings.css">
+
+    <link rel="stylesheet" href="../css/admin-view-booking.css">
 
 </head>
 
@@ -146,11 +156,13 @@ if (!$booking) {
                 </div>
 
                 <div class="detail-value">
+
                     <?php
                     echo htmlspecialchars(
                         $booking['package_name']
                     );
                     ?>
+
                 </div>
 
             </div>
@@ -163,11 +175,13 @@ if (!$booking) {
                 </div>
 
                 <div class="detail-value">
+
                     <?php
                     echo htmlspecialchars(
                         $booking['name']
                     );
                     ?>
+
                 </div>
 
             </div>
@@ -180,11 +194,13 @@ if (!$booking) {
                 </div>
 
                 <div class="detail-value">
+
                     <?php
                     echo htmlspecialchars(
                         $booking['email']
                     );
                     ?>
+
                 </div>
 
             </div>
@@ -197,11 +213,13 @@ if (!$booking) {
                 </div>
 
                 <div class="detail-value">
+
                     <?php
                     echo htmlspecialchars(
                         $booking['phone']
                     );
                     ?>
+
                 </div>
 
             </div>
@@ -214,11 +232,13 @@ if (!$booking) {
                 </div>
 
                 <div class="detail-value">
+
                     <?php
                     echo htmlspecialchars(
                         $booking['travel_date']
                     );
                     ?>
+
                 </div>
 
             </div>
@@ -231,11 +251,13 @@ if (!$booking) {
                 </div>
 
                 <div class="detail-value">
+
                     <?php
                     echo htmlspecialchars(
                         $booking['persons']
                     );
                     ?>
+
                 </div>
 
             </div>
@@ -264,6 +286,8 @@ if (!$booking) {
             </div>
 
 
+            <!-- ================= BOOKING DATE ================= -->
+
             <div class="detail-row">
 
                 <div class="detail-label">
@@ -271,11 +295,11 @@ if (!$booking) {
                 </div>
 
                 <div class="detail-value">
+
                     <?php
-                    echo htmlspecialchars(
-                        $booking['booking_date']
-                    );
+                    echo $booking_date;
                     ?>
+
                 </div>
 
             </div>

@@ -1,3 +1,6 @@
+/* =========================================
+   PLACES HEADER
+========================================= */
 
 .places-header {
     width: 100%;
@@ -5,8 +8,8 @@
 
     background-image:
         linear-gradient(
-            rgba(0, 0, 0, 0.55),
-            rgba(0, 0, 0, 0.55)
+            rgba(15, 23, 42, 0.58),
+            rgba(15, 23, 42, 0.58)
         ),
         url("../images/tourism.jpg");
 
@@ -19,16 +22,19 @@
 
     text-align: center;
 
-    color: white;
+    color: #ffffff;
 }
 
 .places-header h1 {
     font-size: 48px;
     margin-bottom: 15px;
+    color: #ffffff;
+    font-weight: 700;
 }
 
 .places-header p {
     font-size: 18px;
+    color: #e2e8f0;
 }
 
 
@@ -38,19 +44,20 @@
 
 .places-section {
     padding: 70px 6%;
-    background: #f5fafa;
+    background: #f8fafc;
     text-align: center;
 }
 
 .places-section h2 {
     font-size: 36px;
-    color: #222;
+    color: #1e293b;
     margin-bottom: 12px;
+    font-weight: 700;
 }
 
 .section-text {
     font-size: 16px;
-    color: #777;
+    color: #64748b;
     margin-bottom: 40px;
 }
 
@@ -78,13 +85,16 @@
 ========================================= */
 
 .tourist-card {
-    background: white;
+    background: #ffffff;
 
     border-radius: 12px;
 
     overflow: hidden;
 
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+    border: 1px solid #e2e8f0;
+
+    box-shadow:
+        0 4px 18px rgba(15, 23, 42, 0.08);
 
     text-align: left;
 
@@ -94,7 +104,10 @@
 .tourist-card:hover {
     transform: translateY(-8px);
 
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+    border-color: #bfdbfe;
+
+    box-shadow:
+        0 10px 28px rgba(37, 99, 235, 0.15);
 }
 
 
@@ -136,13 +149,15 @@
 .tourist-content h3 {
     font-size: 25px;
 
-    color: #222;
+    color: #1e293b;
 
     margin-bottom: 10px;
+
+    font-weight: 700;
 }
 
 .tourist-content p {
-    color: #666;
+    color: #64748b;
 
     font-size: 15px;
 
@@ -167,21 +182,33 @@
 
     padding: 0 20px;
 
-    background: #009688;
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #0ea5e9
+        );
 
-    color: white !important;
+    color: #ffffff !important;
 
     text-decoration: none;
 
-    border-radius: 6px;
+    border-radius: 7px;
 
-    font-weight: bold;
+    font-weight: 600;
 
-    transition: 0.3s;
+    transition: 0.3s ease;
 }
 
 .tourist-content .btn:hover {
-    background: #00796b;
+    background:
+        linear-gradient(
+            135deg,
+            #1d4ed8,
+            #0284c7
+        );
+
+    transform: translateY(-1px);
 }
 
 

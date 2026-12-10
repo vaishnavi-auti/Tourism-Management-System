@@ -43,19 +43,23 @@ body {
 
     background: rgba(255, 255, 255, 0.98);
 
-    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 3px 15px rgba(15, 23, 42, 0.10);
 
     position: relative;
     z-index: 1000;
 }
 
 
-/* Logo */
+/* =====================================================
+   LOGO
+===================================================== */
 
 .logo {
     font-size: 32px;
     font-weight: 700;
-    color: #222;
+
+    color: #1e293b;
+
     letter-spacing: 0.5px;
 
     white-space: nowrap;
@@ -64,15 +68,19 @@ body {
 }
 
 .logo span {
-    color: #009688;
+    color: #2563eb;
 }
 
 
-/* Navigation List */
+/* =====================================================
+   NAVIGATION LIST
+===================================================== */
 
 .nav-links {
     display: flex;
+
     align-items: center;
+
     justify-content: flex-end;
 
     list-style: none;
@@ -85,18 +93,18 @@ body {
     white-space: nowrap;
 }
 
-
-/* Navigation List Items */
-
 .nav-links li {
     display: flex;
+
     align-items: center;
 
     white-space: nowrap;
 }
 
 
-/* Navigation Links */
+/* =====================================================
+   NAVIGATION LINKS
+===================================================== */
 
 .nav-links a {
     position: relative;
@@ -107,9 +115,10 @@ body {
 
     text-decoration: none;
 
-    color: #222;
+    color: #334155;
 
     font-size: 17px;
+
     font-weight: 500;
 
     white-space: nowrap;
@@ -121,11 +130,11 @@ body {
 /* Link Hover */
 
 .nav-links a:hover {
-    color: #009688;
+    color: #2563eb;
 }
 
 
-/* Underline Hover Effect */
+/* Underline */
 
 .nav-links a::after {
     content: "";
@@ -138,7 +147,7 @@ body {
     width: 0;
     height: 2px;
 
-    background: #009688;
+    background: #2563eb;
 
     transform: translateX(-50%);
 
@@ -159,9 +168,14 @@ body {
 
     padding: 11px 22px;
 
-    background: #009688;
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #0ea5e9
+        );
 
-    color: white !important;
+    color: #ffffff !important;
 
     border-radius: 25px;
 
@@ -183,13 +197,19 @@ body {
 /* Login Hover */
 
 .nav-links .login-btn:hover {
-    background: #00796b;
+    background:
+        linear-gradient(
+            135deg,
+            #1d4ed8,
+            #0284c7
+        );
 
-    color: white !important;
+    color: #ffffff !important;
 
     transform: translateY(-2px);
 
-    box-shadow: 0 5px 12px rgba(0, 150, 136, 0.3);
+    box-shadow:
+        0 5px 12px rgba(37, 99, 235, 0.25);
 }
 
 
@@ -200,9 +220,14 @@ body {
 .nav-links .register-btn {
     padding: 11px 22px;
 
-    background: #009688;
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #0ea5e9
+        );
 
-    color: white !important;
+    color: #ffffff !important;
 
     border-radius: 25px;
 
@@ -224,13 +249,19 @@ body {
 /* Register Hover */
 
 .nav-links .register-btn:hover {
-    background: #00796b;
+    background:
+        linear-gradient(
+            135deg,
+            #1d4ed8,
+            #0284c7
+        );
 
-    color: white !important;
+    color: #ffffff !important;
 
     transform: translateY(-2px);
 
-    box-shadow: 0 5px 12px rgba(0, 150, 136, 0.3);
+    box-shadow:
+        0 5px 12px rgba(37, 99, 235, 0.25);
 }
 
 
@@ -243,7 +274,7 @@ body {
 
     padding: 10px 5px;
 
-    color: #009688;
+    color: #2563eb;
 
     font-size: 17px;
 
@@ -262,7 +293,7 @@ body {
 
     padding: 10px 5px;
 
-    color: #009688 !important;
+    color: #2563eb !important;
 
     font-size: 17px;
 
@@ -286,7 +317,7 @@ body {
 /* My Bookings Hover */
 
 .nav-links .my-bookings-btn:hover {
-    color: #00796b !important;
+    color: #1d4ed8 !important;
 
     transform: translateY(-1px);
 }
@@ -299,9 +330,9 @@ body {
 .nav-links .logout-btn {
     padding: 12px 28px;
 
-    background: #e53935;
+    background: #ef4444;
 
-    color: white !important;
+    color: #ffffff !important;
 
     border-radius: 30px;
 
@@ -325,13 +356,14 @@ body {
 /* Logout Hover */
 
 .nav-links .logout-btn:hover {
-    background: #c62828;
+    background: #dc2626;
 
-    color: white !important;
+    color: #ffffff !important;
 
     transform: translateY(-2px);
 
-    box-shadow: 0 5px 12px rgba(229, 57, 53, 0.3);
+    box-shadow:
+        0 5px 12px rgba(239, 68, 68, 0.25);
 }
 
 
@@ -344,18 +376,21 @@ body {
 
     background:
         linear-gradient(
-            rgba(0, 0, 0, 0.45),
-            rgba(0, 0, 0, 0.45)
+            rgba(15, 23, 42, 0.45),
+            rgba(15, 23, 42, 0.45)
         ),
         url("../images/tourism.jpg");
 
     background-size: cover;
+
     background-position: center;
+
     background-repeat: no-repeat;
 
     display: flex;
 
     justify-content: center;
+
     align-items: center;
 
     text-align: center;
@@ -365,7 +400,7 @@ body {
 /* Hero Content */
 
 .hero-content {
-    color: white;
+    color: #ffffff;
 
     max-width: 800px;
 
@@ -382,7 +417,8 @@ body {
 
     margin-bottom: 20px;
 
-    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.4);
+    text-shadow:
+        2px 2px 5px rgba(0, 0, 0, 0.4);
 }
 
 
@@ -395,7 +431,8 @@ body {
 
     margin-bottom: 30px;
 
-    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    text-shadow:
+        1px 1px 3px rgba(0, 0, 0, 0.5);
 }
 
 
@@ -408,9 +445,14 @@ body {
 
     padding: 13px 28px;
 
-    background: #009688;
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #0ea5e9
+        );
 
-    color: white;
+    color: #ffffff;
 
     text-decoration: none;
 
@@ -424,11 +466,19 @@ body {
 }
 
 .btn:hover {
-    background: #00796b;
+    background:
+        linear-gradient(
+            135deg,
+            #1d4ed8,
+            #0284c7
+        );
+
+    color: #ffffff;
 
     transform: translateY(-2px);
 
-    box-shadow: 0 5px 15px rgba(0, 150, 136, 0.3);
+    box-shadow:
+        0 5px 15px rgba(37, 99, 235, 0.25);
 }
 
 
@@ -441,7 +491,7 @@ body {
 
     text-align: center;
 
-    background: white;
+    background: #ffffff;
 }
 
 
@@ -451,7 +501,7 @@ body {
 .why-us h2 {
     font-size: 36px;
 
-    color: #222;
+    color: #1e293b;
 
     margin-bottom: 10px;
 }
@@ -469,7 +519,12 @@ body {
 
     height: 3px;
 
-    background: #009688;
+    background:
+        linear-gradient(
+            90deg,
+            #2563eb,
+            #0ea5e9
+        );
 
     margin: 12px auto 15px;
 }
@@ -478,7 +533,7 @@ body {
 /* Section Text */
 
 .section-text {
-    color: #777;
+    color: #64748b;
 
     font-size: 16px;
 
@@ -506,13 +561,16 @@ body {
 .place-card {
     width: 310px;
 
-    background: white;
+    background: #ffffff;
 
     border-radius: 12px;
 
     overflow: hidden;
 
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+    border: 1px solid #e2e8f0;
+
+    box-shadow:
+        0 5px 20px rgba(15, 23, 42, 0.08);
 
     transition: all 0.3s ease;
 
@@ -525,7 +583,10 @@ body {
 .place-card:hover {
     transform: translateY(-8px);
 
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+    border-color: #bfdbfe;
+
+    box-shadow:
+        0 10px 25px rgba(37, 99, 235, 0.15);
 }
 
 
@@ -536,7 +597,7 @@ body {
 
     height: 180px;
 
-    background: #e0f2f1;
+    background: #eff6ff;
 
     display: flex;
 
@@ -555,7 +616,7 @@ body {
 .place-card h3 {
     font-size: 25px;
 
-    color: #222;
+    color: #1e293b;
 
     margin: 20px 15px 10px;
 }
@@ -564,7 +625,7 @@ body {
 /* Place Paragraph */
 
 .place-card p {
-    color: #666;
+    color: #64748b;
 
     font-size: 15px;
 
@@ -581,9 +642,14 @@ body {
 
     text-decoration: none;
 
-    color: white;
+    color: #ffffff;
 
-    background: #009688;
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #0ea5e9
+        );
 
     padding: 9px 20px;
 
@@ -595,7 +661,12 @@ body {
 }
 
 .place-card a:hover {
-    background: #00796b;
+    background:
+        linear-gradient(
+            135deg,
+            #1d4ed8,
+            #0284c7
+        );
 }
 
 
@@ -606,7 +677,7 @@ body {
 .why-us {
     padding: 70px 7%;
 
-    background: #f5f8f8;
+    background: #f8fafc;
 
     text-align: center;
 }
@@ -632,13 +703,16 @@ body {
 .feature {
     width: 310px;
 
-    background: white;
+    background: #ffffff;
 
     padding: 30px 25px;
 
     border-radius: 12px;
 
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e2e8f0;
+
+    box-shadow:
+        0 4px 15px rgba(15, 23, 42, 0.08);
 
     transition: all 0.3s ease;
 }
@@ -649,14 +723,17 @@ body {
 .feature:hover {
     transform: translateY(-6px);
 
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.13);
+    border-color: #bfdbfe;
+
+    box-shadow:
+        0 8px 20px rgba(37, 99, 235, 0.12);
 }
 
 
 /* Feature Heading */
 
 .feature h3 {
-    color: #222;
+    color: #1e293b;
 
     font-size: 20px;
 
@@ -667,7 +744,7 @@ body {
 /* Feature Paragraph */
 
 .feature p {
-    color: #666;
+    color: #64748b;
 
     font-size: 15px;
 
@@ -680,9 +757,9 @@ body {
 ===================================================== */
 
 footer {
-    background: #222;
+    background: #1e293b;
 
-    color: white;
+    color: #ffffff;
 
     text-align: center;
 
@@ -712,6 +789,7 @@ footer {
 
     .nav-links a {
         font-size: 16px;
+
         padding: 9px 6px;
     }
 
@@ -725,6 +803,7 @@ footer {
 
     .nav-links .logout-btn {
         padding: 10px 20px;
+
         font-size: 16px !important;
     }
 }

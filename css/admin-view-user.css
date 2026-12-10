@@ -1,4 +1,6 @@
- /* ================= ADMIN VIEW USER ================= */
+/* =========================================
+   ADMIN VIEW USER PAGE
+========================================= */
 
 .user-details-box,
 .booking-history-box {
@@ -6,20 +8,20 @@
     max-width: 1100px;
     margin: 30px auto;
     background: #ffffff;
-    border-radius: 16px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
-    border: 1px solid #e5e7eb;
-}
-
-
-/* ================= USER DETAILS ================= */
-
-.user-details-box {
-    max-width: 900px;
-    padding: 0;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+    border: none;
     overflow: hidden;
 }
 
+
+/* =========================================
+   USER DETAILS
+========================================= */
+
+.user-details-box {
+    max-width: 900px;
+}
 
 .user-details-box::before {
     content: "USER INFORMATION";
@@ -33,28 +35,30 @@
 }
 
 
-/* ================= DETAIL ROW ================= */
+/* =========================================
+   DETAIL ROW
+========================================= */
 
 .detail-row {
     display: flex;
     align-items: center;
     padding: 18px 28px;
-    border-bottom: 1px solid #eeeeee;
+    border-bottom: 1px solid #e2e8f0;
     transition: 0.2s ease;
 }
-
 
 .detail-row:last-child {
     border-bottom: none;
 }
 
-
 .detail-row:hover {
-    background: #f0f9ff;
+    background: #eff6ff;
 }
 
 
-/* ================= LABEL ================= */
+/* =========================================
+   LABEL
+========================================= */
 
 .detail-label {
     width: 35%;
@@ -64,7 +68,9 @@
 }
 
 
-/* ================= VALUE ================= */
+/* =========================================
+   VALUE
+========================================= */
 
 .detail-value {
     width: 65%;
@@ -74,20 +80,19 @@
 }
 
 
-/* ================= BOOKING HISTORY ================= */
+/* =========================================
+   BOOKING HISTORY
+========================================= */
 
 .booking-history-box {
     padding: 0;
-    overflow: hidden;
 }
-
 
 .booking-history-title {
     padding: 24px 28px;
-    background: linear-gradient(135deg, #0f766e, #14b8a6);
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
     color: #ffffff;
 }
-
 
 .booking-history-title h2 {
     margin: 0 0 6px;
@@ -96,21 +101,21 @@
     font-weight: 700;
 }
 
-
 .booking-history-title p {
     margin: 0;
-    color: #d1fae5;
+    color: #dbeafe;
     font-size: 14px;
 }
 
 
-/* ================= BOOKING TABLE ================= */
+/* =========================================
+   BOOKING TABLE
+========================================= */
 
 .booking-table-box {
     width: 100%;
     overflow-x: auto;
 }
-
 
 .booking-table-box table {
     width: 100%;
@@ -118,18 +123,15 @@
     border-collapse: collapse;
 }
 
-
 .booking-table-box th {
     padding: 15px 16px;
-    background: #f0fdfa;
-    color: #0f766e;
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: #ffffff;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     text-align: left;
-    text-transform: uppercase;
-    border-bottom: 2px solid #99f6e4;
+    white-space: nowrap;
 }
-
 
 .booking-table-box td {
     padding: 16px;
@@ -138,18 +140,18 @@
     border-bottom: 1px solid #e2e8f0;
 }
 
-
 .booking-table-box tbody tr {
     transition: 0.2s ease;
 }
 
-
 .booking-table-box tbody tr:hover {
-    background: #f0fdfa;
+    background: #eff6ff;
 }
 
 
-/* ================= BOOKING ID ================= */
+/* =========================================
+   BOOKING ID
+========================================= */
 
 .booking-table-box td:first-child {
     color: #2563eb;
@@ -157,7 +159,9 @@
 }
 
 
-/* ================= PACKAGE ================= */
+/* =========================================
+   PACKAGE
+========================================= */
 
 .booking-table-box td:nth-child(2) {
     color: #0f766e;
@@ -165,7 +169,9 @@
 }
 
 
-/* ================= PERSONS ================= */
+/* =========================================
+   PERSONS
+========================================= */
 
 .booking-table-box td:nth-child(4) {
     color: #2563eb;
@@ -173,7 +179,9 @@
 }
 
 
-/* ================= MESSAGE ================= */
+/* =========================================
+   MESSAGE
+========================================= */
 
 .booking-table-box td:nth-child(5) {
     max-width: 220px;
@@ -181,16 +189,21 @@
 }
 
 
-/* ================= NO BOOKINGS ================= */
+/* =========================================
+   NO BOOKINGS
+========================================= */
 
 .no-bookings {
     text-align: center !important;
-    padding: 35px !important;
+    padding: 40px !important;
     color: #64748b !important;
+    font-size: 15px;
 }
 
 
-/* ================= BACK BUTTON ================= */
+/* =========================================
+   BACK BUTTON
+========================================= */
 
 .details-actions {
     width: 92%;
@@ -199,28 +212,27 @@
     text-align: left;
 }
 
-
 .back-users-btn {
     display: inline-block;
-    padding: 11px 22px;
-    background: #2563eb;
-    color: #ffffff;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #2563eb, #0ea5e9);
+    color: #ffffff !important;
     text-decoration: none;
-    border-radius: 7px;
-    font-size: 14px;
+    border-radius: 8px;
+    font-size: 15px;
     font-weight: 600;
-    transition: 0.25s ease;
-    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.20);
+    transition: 0.2s ease;
 }
 
-
 .back-users-btn:hover {
-    background: #1d4ed8;
+    opacity: 0.9;
     transform: translateY(-1px);
 }
 
 
-/* ================= MOBILE ================= */
+/* =========================================
+   MOBILE
+========================================= */
 
 @media (max-width: 700px) {
 
@@ -229,42 +241,40 @@
         width: 92%;
     }
 
-
     .detail-row {
         display: block;
         padding: 16px 20px;
     }
-
 
     .detail-label,
     .detail-value {
         width: 100%;
     }
 
-
     .detail-value {
         margin-top: 7px;
     }
-
 
     .user-details-box::before {
         padding: 16px 20px;
     }
 
-
     .booking-history-title {
         padding: 20px;
     }
-
 
     .booking-table-box th,
     .booking-table-box td {
         padding: 12px;
     }
 
-
     .details-actions {
         width: 92%;
     }
 
+    .back-users-btn {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
 }

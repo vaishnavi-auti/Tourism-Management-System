@@ -1,0 +1,158 @@
+/* =========================================
+   ABOUT PAGE
+========================================= */
+
+.about-section {
+    padding: 70px 6%;
+    background: #f8fafc;
+    min-height: 75vh;
+}
+
+.about-container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+
+/* =========================================
+   ABOUT TITLE
+========================================= */
+
+.about-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.about-title h1 {
+    font-size: 40px;
+    color: #2563eb;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.about-title p {
+    color: #64748b;
+    font-size: 16px;
+}
+
+
+/* =========================================
+   ABOUT CONTENT
+========================================= */
+
+.about-content {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 14px;
+
+    border: 1px solid #e2e8f0;
+
+    box-shadow:
+        0 5px 25px rgba(15, 23, 42, 0.08);
+
+    margin-bottom: 35px;
+}
+
+.about-content h2 {
+    color: #2563eb;
+    font-size: 28px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.about-content p {
+    color: #64748b;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+
+/* =========================================
+   ABOUT FEATURES
+========================================= */
+
+.about-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.about-feature {
+    background: #ffffff;
+    padding: 30px 25px;
+    text-align: center;
+
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+
+    box-shadow:
+        0 4px 15px rgba(15, 23, 42, 0.08);
+
+    transition: 0.3s ease;
+}
+
+.about-feature:hover {
+    transform: translateY(-6px);
+
+    border-color: #bfdbfe;
+
+    box-shadow:
+        0 8px 20px rgba(37, 99, 235, 0.12);
+}
+
+.about-feature h3 {
+    color: #1e293b;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.about-feature p {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 800px) {
+
+    .about-section {
+        padding: 55px 5%;
+    }
+
+    .about-title h1 {
+        font-size: 34px;
+    }
+
+    .about-content {
+        padding: 30px;
+    }
+
+    .about-features {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media (max-width: 500px) {
+
+    .about-section {
+        padding: 40px 4%;
+    }
+
+    .about-title h1 {
+        font-size: 29px;
+    }
+
+    .about-content {
+        padding: 22px;
+    }
+
+    .about-content h2 {
+        font-size: 24px;
+    }
+}

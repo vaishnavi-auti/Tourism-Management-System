@@ -8,8 +8,8 @@
 
     background-image:
         linear-gradient(
-            rgba(0, 0, 0, 0.55),
-            rgba(0, 0, 0, 0.55)
+            rgba(15, 23, 42, 0.58),
+            rgba(15, 23, 42, 0.58)
         ),
         url("../images/tourism.jpg");
 
@@ -22,16 +22,19 @@
 
     text-align: center;
 
-    color: white;
+    color: #ffffff;
 }
 
 .booking-header h1 {
     font-size: 48px;
     margin-bottom: 15px;
+    color: #ffffff;
+    font-weight: 700;
 }
 
 .booking-header p {
     font-size: 18px;
+    color: #e2e8f0;
 }
 
 
@@ -42,7 +45,7 @@
 .booking-section {
     padding: 70px 6%;
 
-    background: #f5fafa;
+    background: #f8fafc;
 }
 
 .booking-container {
@@ -71,13 +74,15 @@
 .booking-info h2 {
     font-size: 34px;
 
-    color: #222;
+    color: #1e293b;
 
     margin-bottom: 15px;
+
+    font-weight: 700;
 }
 
 .booking-info > p {
-    color: #666;
+    color: #64748b;
 
     line-height: 1.7;
 
@@ -89,15 +94,17 @@
 }
 
 .booking-feature h3 {
-    color: #009688;
+    color: #2563eb;
 
     font-size: 20px;
 
     margin-bottom: 7px;
+
+    font-weight: 700;
 }
 
 .booking-feature p {
-    color: #666;
+    color: #64748b;
 
     line-height: 1.5;
 }
@@ -108,22 +115,26 @@
 ========================================= */
 
 .booking-box {
-    background: white;
+    background: #ffffff;
 
     padding: 35px;
 
-    border-radius: 12px;
+    border-radius: 14px;
+
+    border: 1px solid #e2e8f0;
 
     box-shadow:
-        0 5px 25px rgba(0, 0, 0, 0.12);
+        0 5px 25px rgba(15, 23, 42, 0.08);
 }
 
 .booking-box h2 {
     text-align: center;
 
-    color: #222;
+    color: #2563eb;
 
     margin-bottom: 25px;
+
+    font-weight: 700;
 }
 
 
@@ -134,9 +145,9 @@
 .booking-box label {
     display: block;
 
-    font-weight: bold;
+    font-weight: 600;
 
-    color: #333;
+    color: #334155;
 
     margin-bottom: 7px;
 
@@ -150,24 +161,32 @@
 
     padding: 12px 14px;
 
-    border: 1px solid #ddd;
+    border: 1px solid #cbd5e1;
 
-    border-radius: 6px;
+    border-radius: 8px;
 
     font-size: 15px;
 
     font-family: Arial, sans-serif;
 
     outline: none;
+
+    background: #ffffff;
+
+    color: #334155;
+
+    transition: 0.2s ease;
+
+    box-sizing: border-box;
 }
 
 .booking-box input:focus,
 .booking-box select:focus,
 .booking-box textarea:focus {
-    border-color: #009688;
+    border-color: #2563eb;
 
     box-shadow:
-        0 0 0 2px rgba(0, 150, 136, 0.1);
+        0 0 0 3px rgba(37, 99, 235, 0.10);
 }
 
 .booking-box textarea {
@@ -188,23 +207,38 @@
 
     border: none;
 
-    border-radius: 6px;
+    border-radius: 8px;
 
-    background: #009688;
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #0ea5e9
+        );
 
-    color: white;
+    color: #ffffff;
 
     font-size: 16px;
 
-    font-weight: bold;
+    font-weight: 600;
 
     cursor: pointer;
 
-    transition: 0.3s;
+    transition: 0.3s ease;
 }
 
 .booking-btn:hover {
-    background: #00796b;
+    background:
+        linear-gradient(
+            135deg,
+            #1d4ed8,
+            #0284c7
+        );
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 5px 15px rgba(37, 99, 235, 0.20);
 }
 
 
@@ -215,25 +249,29 @@
 .booking-message {
     padding: 12px;
 
-    border-radius: 6px;
+    border-radius: 8px;
 
     text-align: center;
 
     margin-bottom: 15px;
 
-    font-weight: bold;
+    font-weight: 600;
 }
 
 .booking-message.success {
-    background: #e8f5e9;
+    background: #dcfce7;
 
-    color: #2e7d32;
+    color: #166534;
+
+    border: 1px solid #86efac;
 }
 
 .booking-message.error {
-    background: #ffebee;
+    background: #fee2e2;
 
-    color: #c62828;
+    color: #991b1b;
+
+    border: 1px solid #fca5a5;
 }
 
 
@@ -256,6 +294,7 @@
     }
 
 }
+
 
 @media (max-width: 500px) {
 
