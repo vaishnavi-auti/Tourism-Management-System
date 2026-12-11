@@ -185,13 +185,13 @@ if (isset($_GET['deleted'])) {
 
     <link
         rel="stylesheet"
-        href="../css/style.css"
+        href="../css/style.css?v=20261211-ui3"
     >
 
 
     <link
         rel="stylesheet"
-        href="../css/admin-packages.css"
+        href="../css/admin-packages.css?v=20261211-ui3"
     >
 
 </head>
@@ -574,7 +574,6 @@ if (isset($_GET['deleted'])) {
                                         echo $package['id'];
                                         ?>"
                                         class="delete-btn"
-                                        onclick="return confirm('Are you sure you want to delete this package?');"
                                     >
                                         Delete
                                     </a>
@@ -618,7 +617,10 @@ if (isset($_GET['deleted'])) {
 
 
                 <div class="no-package-icon">
-                    📦
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z"></path>
+                        <path d="m4.5 7.8 7.5 4.3 7.5-4.3M12 12v8.5"></path>
+                    </svg>
                 </div>
 
 
@@ -688,6 +690,7 @@ if (isset($_GET['deleted'])) {
 </footer>
 
 
+<script src="../js/script.js"></script>
 </body>
 
 </html>

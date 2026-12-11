@@ -66,9 +66,9 @@ if (isset($_POST['login'])) {
 
     <title>Admin Login - Tourism Management System</title>
 
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/style.css?v=20261211-ui3">
 
-    <link rel="stylesheet" href="../css/admin-login.css">
+    <link rel="stylesheet" href="../css/admin-login.css?v=20261211-ui3">
 
 </head>
 
@@ -82,7 +82,11 @@ if (isset($_POST['login'])) {
     <div class="admin-login-box">
 
         <div class="admin-icon">
-            🔐
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 10V7a6 6 0 0 1 12 0v3"></path>
+                <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+                <path d="M12 14v3"></path>
+            </svg>
         </div>
 
         <h1>Admin Login</h1>
@@ -151,6 +155,7 @@ if (isset($_POST['login'])) {
 </section>
 
 
+<script src="../js/script.js"></script>
 </body>
 
 </html>

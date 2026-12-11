@@ -87,11 +87,11 @@ $booking_result = mysqli_stmt_get_result($booking_stmt);
 
     <title>User Details - Tourism Management System</title>
 
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/style.css?v=20261211-ui3">
 
-    <link rel="stylesheet" href="../css/admin-users.css">
+    <link rel="stylesheet" href="../css/admin-users.css?v=20261211-ui3">
 
-    <link rel="stylesheet" href="../css/admin-view-user.css">
+    <link rel="stylesheet" href="../css/admin-view-user.css?v=20261211-ui3">
 
 </head>
 
@@ -435,6 +435,7 @@ $booking_result = mysqli_stmt_get_result($booking_stmt);
 </footer>
 
 
+<script src="../js/script.js"></script>
 </body>
 
 </html>

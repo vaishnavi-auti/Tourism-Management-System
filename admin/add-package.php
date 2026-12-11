@@ -23,31 +23,59 @@ if (isset($_POST['add_package'])) {
     $image_name = "";
 
     // Upload image
-    if (isset($_FILES['image']) && $_FILES['image']['error'] == 0) {
-
-        $image_name = time() . "_" . basename($_FILES['image']['name']);
-
-        $upload_path = "../images/" . $image_name;
-
-        move_uploaded_file(
-            $_FILES['image']['tmp_name'],
-            $upload_path
-        );
+    if (isset($_FILES['image']) && $_FILES['image']['error'] !== UPLOAD_ERR_NO_FILE) {
+        if ($_FILES['image']['error'] !== UPLOAD_ERR_OK) {
+            $message = "The image could not be uploaded. Please try another file.";
+        } else {
+            $allowed_types = ["image/jpeg", "image/png", "image/webp"];
+            $image_info = getimagesize($_FILES['image']['tmp_name']);
+            $mime_type = $image_info ? $image_info['mime'] : "";
+            if (!in_array($mime_type, $allowed_types, true) || $_FILES['image']['size'] > 5 * 1024 * 1024) {
+                $message = "Upload a JPG, PNG or WebP image smaller than 5 MB.";
+            } else {
+                $extensions = [
+                    "image/jpeg" => "jpg",
+                    "image/png" => "png",
+                    "image/webp" => "webp"
+                ];
+                $image_name = time() . "_" . bin2hex(random_bytes(6)) . "." . $extensions[$mime_type];
+                $upload_path = "../images/" . $image_name;
+                if (!move_uploaded_file($_FILES['image']['tmp_name'], $upload_path)) {
+                    $message = "The image could not be saved. Please try again.";
+                    $image_name = "";
+                }
+            }
+        }
     }
 
-    // Insert package
-    $sql = "INSERT INTO packages
-            (package_name, destination, duration, price, description, image)
-            VALUES
-            ('$package_name', '$destination', '$duration', '$price', '$description', '$image_name')";
-
-    if (mysqli_query($conn, $sql)) {
-
-        $message = "Package added successfully!";
-
-    } else {
-
-        $message = "Error adding package.";
+    if (
+        empty($package_name) ||
+        empty($destination) ||
+        empty($duration) ||
+        !is_numeric($price) ||
+        (float)$price < 0
+    ) {
+        $message = "Please enter valid package information.";
+    } elseif ($message === "") {
+        $sql = "INSERT INTO packages
+                (package_name, destination, duration, price, description, image)
+                VALUES (?, ?, ?, ?, ?, ?)";
+        $stmt = mysqli_prepare($conn, $sql);
+        mysqli_stmt_bind_param(
+            $stmt,
+            "ssssss",
+            $package_name,
+            $destination,
+            $duration,
+            $price,
+            $description,
+            $image_name
+        );
+        if (mysqli_stmt_execute($stmt)) {
+            $message = "Package added successfully!";
+        } else {
+            $message = "Error adding package.";
+        }
     }
 }
 
@@ -65,15 +93,27 @@ if (isset($_POST['add_package'])) {
     <title>Add Package - TourismMS</title>
 
     <!-- Admin Add Package CSS -->
-    <link rel="stylesheet" type="text/css" href="../css/admin-add-package.css?v=2">
+    <link rel="stylesheet" type="text/css" href="../css/admin-add-package.css?v=20261211-ui3">
 
 </head>
 
 <body>
 
+<header class="package-admin-header">
+    <a class="package-admin-brand" href="dashboard.php">Tourism<span>MS</span> <small>Admin</small></a>
+    <nav>
+        <a href="packages.php">Back to packages</a>
+        <a href="logout.php">Logout</a>
+    </nav>
+</header>
+
 <div class="container">
 
-    <h1>Add New Tour Package</h1>
+    <div class="form-intro">
+        <span>PACKAGE CATALOGUE</span>
+        <h1>Add a tour package</h1>
+        <p>Provide clear details to help travellers understand the experience.</p>
+    </div>
 
     <?php if ($message != "") { ?>
 
@@ -85,57 +125,64 @@ if (isset($_POST['add_package'])) {
 
     <form method="POST" enctype="multipart/form-data">
 
-        <label>Package Name</label>
+        <label for="package-name">Package Name</label>
 
         <input
+            id="package-name"
             type="text"
             name="package_name"
             placeholder="Enter package name"
             required
         >
 
-        <label>Destination</label>
+        <label for="destination">Destination</label>
 
         <input
+            id="destination"
             type="text"
             name="destination"
             placeholder="Enter destination"
             required
         >
 
-        <label>Duration</label>
+        <label for="duration">Duration</label>
 
         <input
+            id="duration"
             type="text"
             name="duration"
             placeholder="Example: 5 Days / 4 Nights"
             required
         >
 
-        <label>Price</label>
+        <label for="price">Price</label>
 
         <input
+            id="price"
             type="number"
             name="price"
             placeholder="Enter package price"
             required
         >
 
-        <label>Description</label>
+        <label for="description">Description</label>
 
         <textarea
+            id="description"
             name="description"
             placeholder="Enter package description"
             required
         ></textarea>
 
-        <label>Package Image</label>
+        <label for="package-image">Package Image</label>
 
         <input
+            id="package-image"
             type="file"
             name="image"
-            accept="image/*"
+            accept=".jpg,.jpeg,.png,.webp"
         >
+        <small class="upload-hint">JPG, PNG or WebP, up to 5 MB.</small>
 
         <button type="submit" name="add_package">
             Add Package
@@ -145,6 +192,7 @@ if (isset($_POST['add_package'])) {
 
 </div>
 
+<script src="../js/script.js"></script>
 </body>
 
 </html>

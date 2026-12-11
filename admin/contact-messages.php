@@ -71,11 +71,11 @@ if ($search != "") {
 
     <title>Contact Messages - Tourism Management System</title>
 
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/style.css?v=20261211-ui3">
 
     <link
         rel="stylesheet"
-        href="../css/admin-contact-messages.css"
+        href="../css/admin-contact-messages.css?v=20261211-ui3"
     >
 
 </head>
@@ -283,7 +283,6 @@ if ($search != "") {
                             <a
                                 href="delete-message.php?id=<?php echo $message['id']; ?>"
                                 class="delete-btn"
-                                onclick="return confirm('Are you sure you want to delete this message?');"
                             >
                                 Delete
                             </a>
@@ -335,6 +334,7 @@ if ($search != "") {
 </footer>
 
 
+<script src="../js/script.js"></script>
 </body>
 
 </html>

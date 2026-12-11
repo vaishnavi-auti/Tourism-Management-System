@@ -73,11 +73,11 @@ $booking_date = date(
 
     <title>Booking Details - Tourism Management System</title>
 
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/style.css?v=20261211-ui3">
 
-    <link rel="stylesheet" href="../css/admin-bookings.css">
+    <link rel="stylesheet" href="../css/admin-bookings.css?v=20261211-ui3">
 
-    <link rel="stylesheet" href="../css/admin-view-booking.css">
+    <link rel="stylesheet" href="../css/admin-view-booking.css?v=20261211-ui3">
 
 </head>
 
@@ -338,6 +338,7 @@ $booking_date = date(
 </footer>
 
 
+<script src="../js/script.js"></script>
 </body>
 
 </html>

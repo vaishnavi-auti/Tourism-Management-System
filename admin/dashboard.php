@@ -50,6 +50,9 @@ $message_query = mysqli_query(
 $message_data = mysqli_fetch_assoc($message_query);
 $total_messages = $message_data['total_messages'];
 
+$recent_bookings = mysqli_query($conn, "SELECT * FROM bookings ORDER BY id DESC LIMIT 5");
+$recent_users = mysqli_query($conn, "SELECT id, name, email, created_at FROM users ORDER BY id DESC LIMIT 5");
+
 ?>
 
 <!DOCTYPE html>
@@ -66,41 +69,35 @@ $total_messages = $message_data['total_messages'];
 
     <title>Admin Dashboard - Tourism Management System</title>
 
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/style.css?v=20261211-ui3">
 
-    <link rel="stylesheet" href="../css/admin-dashboard.css">
+    <link rel="stylesheet" href="../css/admin-dashboard.css?v=20261211-ui3">
 
 </head>
 
 <body>
 
 
-<!-- ================= NAVBAR ================= -->
-
-<header>
-
-    <nav class="admin-navbar">
-
-        <div class="admin-logo">
-            Tourism<span>MS</span>
-        </div>
-
-        <div class="admin-right">
-
-            <span>
-                Welcome,
-                <?php echo htmlspecialchars($_SESSION['admin_name']); ?>
-            </span>
-
-            <a href="logout.php" class="admin-logout">
-                Logout
-            </a>
-
-        </div>
-
+<aside class="admin-sidebar">
+    <a class="admin-logo" href="dashboard.php">Tourism<span>MS</span></a>
+    <nav class="admin-menu" aria-label="Admin navigation">
+        <a class="active" href="dashboard.php">Dashboard</a>
+        <a href="users.php">Users</a>
+        <a href="bookings.php">Bookings</a>
+        <a href="packages.php">Packages</a>
+        <a href="contact-messages.php">Contact Messages</a>
     </nav>
+    <a href="logout.php" class="admin-logout">Logout</a>
+</aside>
 
-</header>
+<main class="admin-main">
+    <header class="admin-topbar">
+        <div>
+            <p>Administration</p>
+            <h1>Dashboard</h1>
+        </div>
+        <span><?php echo htmlspecialchars($_SESSION['admin_name']); ?></span>
+    </header>
 
 
 
@@ -110,10 +107,10 @@ $total_messages = $message_data['total_messages'];
 
     <div class="dashboard-container">
 
-        <h1>Admin Dashboard</h1>
+        <h1>Good morning, <?php echo htmlspecialchars($_SESSION['admin_name']); ?></h1>
 
         <p class="dashboard-subtitle">
-            Manage your Tourism Management System
+            Here's what's happening across your tourism platform.
         </p>
 
 
@@ -128,7 +125,7 @@ $total_messages = $message_data['total_messages'];
             <div class="stat-card">
 
                 <div class="stat-icon">
-                    👥
+                    U
                 </div>
 
                 <div>
@@ -150,7 +147,7 @@ $total_messages = $message_data['total_messages'];
             <div class="stat-card">
 
                 <div class="stat-icon">
-                    📋
+                    B
                 </div>
 
                 <div>
@@ -172,7 +169,7 @@ $total_messages = $message_data['total_messages'];
             <div class="stat-card">
 
                 <div class="stat-icon">
-                    📦
+                    P
                 </div>
 
                 <div>
@@ -194,7 +191,7 @@ $total_messages = $message_data['total_messages'];
             <div class="stat-card">
 
                 <div class="stat-icon">
-                    💬
+                    M
                 </div>
 
                 <div>
@@ -228,7 +225,7 @@ $total_messages = $message_data['total_messages'];
                 <a href="users.php" class="management-card">
 
                     <div class="management-icon">
-                        👥
+                        U
                     </div>
 
                     <h3>Manage Users</h3>
@@ -246,7 +243,7 @@ $total_messages = $message_data['total_messages'];
                 <a href="bookings.php" class="management-card">
 
                     <div class="management-icon">
-                        📋
+                        B
                     </div>
 
                     <h3>Manage Bookings</h3>
@@ -264,7 +261,7 @@ $total_messages = $message_data['total_messages'];
                 <a href="packages.php" class="management-card">
 
                     <div class="management-icon">
-                        📦
+                        P
                     </div>
 
                     <h3>Manage Packages</h3>
@@ -282,7 +279,7 @@ $total_messages = $message_data['total_messages'];
                 <a href="../places.php" class="management-card">
 
                     <div class="management-icon">
-                        🌍
+                        D
                     </div>
 
                     <h3>Tourist Places</h3>
@@ -300,7 +297,7 @@ $total_messages = $message_data['total_messages'];
                 <a href="contact-messages.php" class="management-card">
 
                     <div class="management-icon">
-                        💬
+                        M
                     </div>
 
                     <h3>Contact Messages</h3>
@@ -316,23 +313,54 @@ $total_messages = $message_data['total_messages'];
 
         </div>
 
+        <div class="dashboard-recent-grid">
+            <section class="recent-panel">
+                <div class="recent-heading">
+                    <h2>Recent bookings</h2>
+                    <a href="bookings.php">View all</a>
+                </div>
+                <?php if ($recent_bookings && mysqli_num_rows($recent_bookings) > 0) { ?>
+                    <div class="recent-list">
+                    <?php while ($booking = mysqli_fetch_assoc($recent_bookings)) { ?>
+                        <a href="view-booking.php?id=<?php echo (int)$booking['id']; ?>" class="recent-row">
+                            <div><strong><?php echo htmlspecialchars($booking['package_name']); ?></strong><span><?php echo htmlspecialchars($booking['name']); ?></span></div>
+                            <time><?php echo date("d M", strtotime($booking['booking_date'])); ?></time>
+                        </a>
+                    <?php } ?>
+                    </div>
+                <?php } else { ?>
+                    <p class="recent-empty">No bookings have been received yet.</p>
+                <?php } ?>
+            </section>
+
+            <section class="recent-panel">
+                <div class="recent-heading">
+                    <h2>Recent users</h2>
+                    <a href="users.php">View all</a>
+                </div>
+                <?php if ($recent_users && mysqli_num_rows($recent_users) > 0) { ?>
+                    <div class="recent-list">
+                    <?php while ($user = mysqli_fetch_assoc($recent_users)) { ?>
+                        <a href="view-user.php?id=<?php echo (int)$user['id']; ?>" class="recent-row">
+                            <div><strong><?php echo htmlspecialchars($user['name']); ?></strong><span><?php echo htmlspecialchars($user['email']); ?></span></div>
+                            <time><?php echo date("d M", strtotime($user['created_at'])); ?></time>
+                        </a>
+                    <?php } ?>
+                    </div>
+                <?php } else { ?>
+                    <p class="recent-empty">No registered users yet.</p>
+                <?php } ?>
+            </section>
+        </div>
+
     </div>
 
 </section>
 
+</main>
 
 
-<!-- ================= FOOTER ================= -->
-
-<footer>
-
-    <p>
-        © 2026 Tourism Management System. All Rights Reserved.
-    </p>
-
-</footer>
-
-
+<script src="../js/script.js"></script>
 </body>
 
 </html>

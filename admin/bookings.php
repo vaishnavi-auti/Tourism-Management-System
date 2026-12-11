@@ -77,12 +77,12 @@ if ($search != "") {
 
     <link
         rel="stylesheet"
-        href="../css/style.css"
+        href="../css/style.css?v=20261211-ui3"
     >
 
     <link
         rel="stylesheet"
-        href="../css/admin-bookings.css"
+        href="../css/admin-bookings.css?v=20261211-ui3"
     >
 
 </head>
@@ -442,7 +442,6 @@ if ($search != "") {
                             <a
                                 href="delete-booking.php?id=<?php echo $booking['id']; ?>"
                                 class="delete-btn"
-                                onclick="return confirm('Are you sure you want to delete this booking?');"
                             >
                                 Delete
                             </a>
@@ -497,6 +496,7 @@ if ($search != "") {
 </footer>
 
 
+<script src="../js/script.js"></script>
 </body>
 
 </html>

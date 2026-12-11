@@ -25,10 +25,10 @@ $package_id = intval($_GET['id']);
 
 
 // Fetch package details
-$query = mysqli_query(
-    $conn,
-    "SELECT * FROM packages WHERE id = $package_id"
-);
+$stmt_fetch = mysqli_prepare($conn, "SELECT * FROM packages WHERE id = ?");
+mysqli_stmt_bind_param($stmt_fetch, "i", $package_id);
+mysqli_stmt_execute($stmt_fetch);
+$query = mysqli_stmt_get_result($stmt_fetch);
 
 
 // Check package exists
@@ -138,9 +138,9 @@ if (isset($_POST['update_package'])) {
 
     <title>Edit Package - Tourism Management System</title>
 
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/style.css?v=20261211-ui3">
 
-    <link rel="stylesheet" href="../css/admin-edit-package.css">
+    <link rel="stylesheet" href="../css/admin-edit-package.css?v=20261211-ui3">
 
 </head>
 
@@ -379,6 +379,7 @@ if (isset($_POST['update_package'])) {
 </footer>
 
 
+<script src="../js/script.js"></script>
 </body>
 
 </html>
