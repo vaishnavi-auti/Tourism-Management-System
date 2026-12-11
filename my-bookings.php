@@ -13,7 +13,13 @@ if (!isset($_SESSION['user_id'])) {
 $user_id = $_SESSION['user_id'];
 
 
-$sql = "SELECT * FROM bookings WHERE user_id = ? ORDER BY id DESC";
+$sql = "SELECT b.*,
+               (SELECT p.image FROM packages p
+                WHERE p.package_name = b.package_name
+                ORDER BY p.id DESC LIMIT 1) AS image
+        FROM bookings b
+        WHERE b.user_id = ?
+        ORDER BY b.id DESC";
 
 $stmt = mysqli_prepare($conn, $sql);
 mysqli_stmt_bind_param($stmt, "i", $user_id);
@@ -33,8 +39,8 @@ $result = mysqli_stmt_get_result($stmt);
 
 <title>My Bookings - Tourism Management System</title>
 
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/my-bookings.css">
+<link rel="stylesheet" href="css/style.css?v=20261211-ui4">
+<link rel="stylesheet" href="css/my-bookings.css?v=20261211-ui4">
 
 </head>
 
@@ -83,116 +89,51 @@ Logout
 </div>
 
 
-<div class="table-box">
-
-<table>
-
-<thead>
-
-<tr>
-
-<th>ID</th>
-<th>Package</th>
-<th>Name</th>
-<th>Email</th>
-<th>Phone</th>
-<th>Travel Date</th>
-<th>Persons</th>
-<th>Message</th>
-<th>Booking Date</th>
-
-</tr>
-
-</thead>
-
-
-<tbody>
-
 <?php
 
 if (mysqli_num_rows($result) > 0) {
-
+    echo '<div class="booking-card-grid">';
     while ($booking = mysqli_fetch_assoc($result)) {
 
 ?>
-
-<tr>
-
-<td>
-<?php echo $booking['id']; ?>
-</td>
-
-<td>
-<?php echo htmlspecialchars($booking['package_name']); ?>
-</td>
-
-<td>
-<?php echo htmlspecialchars($booking['name']); ?>
-</td>
-
-<td>
-<?php echo htmlspecialchars($booking['email']); ?>
-</td>
-
-<td>
-<?php echo htmlspecialchars($booking['phone']); ?>
-</td>
-
-<td>
-<?php echo htmlspecialchars($booking['travel_date']); ?>
-</td>
-
-<td>
-<?php echo htmlspecialchars($booking['persons']); ?>
-</td>
-
-<td>
-
+<article class="booking-card">
+    <div class="booking-card-image">
+        <?php $booking_image = !empty($booking['image']) ? "images/" . $booking['image'] : "images/tourism.jpg"; ?>
+        <img src="<?php echo htmlspecialchars($booking_image); ?>" alt="<?php echo htmlspecialchars($booking['package_name']); ?>">
+    </div>
+    <div class="booking-card-body">
+        <div class="booking-card-heading">
+            <div>
+                <span>Booking #<?php echo (int)$booking['id']; ?></span>
+                <h2><?php echo htmlspecialchars($booking['package_name']); ?></h2>
+            </div>
+        </div>
+        <dl class="booking-details">
+            <div><dt>Travel date</dt><dd><?php echo date("d M Y", strtotime($booking['travel_date'])); ?></dd></div>
+            <div><dt>Travellers</dt><dd><?php echo (int)$booking['persons']; ?> person<?php echo ((int)$booking['persons'] > 1 ? "s" : ""); ?></dd></div>
+            <div><dt>Booked on</dt><dd><?php echo date("d M Y, h:i A", strtotime($booking['booking_date'])); ?></dd></div>
+        </dl>
+        <div class="booking-contact">
+            <span><?php echo htmlspecialchars($booking['name']); ?></span>
+            <span><?php echo htmlspecialchars($booking['email']); ?> · <?php echo htmlspecialchars($booking['phone']); ?></span>
+        </div>
+        <?php if (!empty($booking['message'])) { ?>
+            <p class="booking-message-copy"><strong>Message:</strong> <?php echo htmlspecialchars($booking['message']); ?></p>
+        <?php } ?>
+    </div>
+</article>
 <?php
-
-echo !empty($booking['message'])
-    ? htmlspecialchars($booking['message'])
-    : "No message";
-
-?>
-
-</td>
-
-<td>
-<?php echo htmlspecialchars($booking['booking_date']); ?>
-</td>
-
-</tr>
-
-<?php
-
     }
-
+    echo '</div>';
 } else {
-
 ?>
-
-<tr>
-
-<td colspan="9" class="no-data">
-
-You have not made any bookings yet.
-
-</td>
-
-</tr>
-
-<?php
-
-}
-
-?>
-
-</tbody>
-
-</table>
-
+<div class="bookings-empty">
+    <div class="empty-image"></div>
+    <h2>No trips planned yet</h2>
+    <p>Explore our tour packages and reserve your next journey.</p>
+    <a href="packages.php" class="btn">Explore Packages</a>
 </div>
+<?php } ?>
 
 </div>
 
@@ -207,6 +148,7 @@ You have not made any bookings yet.
 
 </footer>
 
+<script src="js/script.js"></script>
 </body>
 
 </html>

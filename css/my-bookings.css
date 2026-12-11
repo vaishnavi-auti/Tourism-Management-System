@@ -1,150 +1,40 @@
-/* =========================================
-   MY BOOKINGS PAGE
-========================================= */
-
-.bookings-section {
-    min-height: calc(100vh - 140px);
-    padding: 60px 5%;
-    background: #f8fafc;
-}
-
-.bookings-container {
-    max-width: 1400px;
-    margin: auto;
-}
-
-
-/* =========================================
-   PAGE TITLE
-========================================= */
-
-.page-title {
-    margin-bottom: 30px;
-}
-
-.page-title h1 {
-    font-size: 35px;
-    color: #2563eb;
-    margin-bottom: 8px;
-    font-weight: 700;
-}
-
-.page-title p {
-    color: #64748b;
-    font-size: 16px;
-}
-
-
-/* =========================================
-   TABLE BOX
-========================================= */
-
-.table-box {
-    width: 100%;
-
-    background: #ffffff;
-
-    border-radius: 12px;
-
-    overflow-x: auto;
-
-    border: 1px solid #e2e8f0;
-
-    box-shadow:
-        0 5px 20px rgba(15, 23, 42, 0.08);
-}
-
-
-/* =========================================
-   TABLE
-========================================= */
-
-table {
-    width: 100%;
-
-    border-collapse: collapse;
-
-    min-width: 1200px;
-}
-
-thead {
-    background: linear-gradient(
-        135deg,
-        #2563eb,
-        #0ea5e9
-    );
-
-    color: #ffffff;
-}
-
-th,
-td {
-    padding: 14px;
-
-    text-align: left;
-
-    border-bottom: 1px solid #e2e8f0;
-
-    white-space: nowrap;
-}
-
-th {
-    font-size: 14px;
-
-    font-weight: 600;
-}
-
-td {
-    color: #475569;
-
-    font-size: 14px;
-}
-
-tbody tr {
-    transition: 0.2s ease;
-}
-
-tbody tr:hover {
-    background: #eff6ff;
-}
-
-
-/* =========================================
-   NO DATA
-========================================= */
-
-.no-data {
-    text-align: center;
-
-    padding: 30px;
-
-    color: #64748b;
-}
-
-
-/* =========================================
-   ACTIVE NAVIGATION
-========================================= */
-
-.nav-links .active {
-    color: #2563eb;
-
-    font-weight: 700;
-}
-
-
-/* =========================================
-   RESPONSIVE
-========================================= */
-
-@media (max-width: 700px) {
-
-    .bookings-section {
-        padding: 40px 5%;
-    }
-
-    .page-title h1 {
-        font-size: 28px;
-    }
-
+.bookings-section { min-height:calc(100vh - 166px); }
+.bookings-container { max-width:1180px; margin:auto; }
+.page-title { margin-bottom:24px; }
+.page-title h1 { margin:0 0 6px; color:#0f172a; font-size:38px; letter-spacing:-1.2px; }
+.page-title p { margin:0; color:#64748b; }
+.table-box { overflow-x:auto; background:#fff; border:1px solid #e2e8f0; border-radius:12px; box-shadow:0 8px 24px rgba(15,23,42,.06); }
+.booking-card-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.booking-card { display:grid; grid-template-columns:180px 1fr; overflow:hidden; background:#fff; border:1px solid #e2e8f0; border-radius:12px; box-shadow:0 8px 24px rgba(15,23,42,.06); }
+.booking-card-image { min-height:230px; }
+.booking-card-image img { width:100%; height:100%; object-fit:cover; }
+.booking-card-body { padding:22px; }
+.booking-card-heading span { color:#2563eb; font-size:11px; font-weight:800; letter-spacing:.8px; text-transform:uppercase; }
+.booking-card-heading h2 { margin:5px 0 14px; color:#0f172a; font-size:21px; }
+.booking-details { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:0 0 16px; }
+.booking-details div { padding-right:8px; }
+.booking-details dt { color:#94a3b8; font-size:11px; text-transform:uppercase; }
+.booking-details dd { margin:3px 0 0; color:#334155; font-size:13px; font-weight:750; }
+.booking-contact { display:flex; flex-direction:column; padding-top:14px; border-top:1px solid #eef2f7; color:#64748b; font-size:13px; }
+.booking-contact span:first-child { color:#0f172a; font-weight:800; }
+.booking-message-copy { margin:12px 0 0; color:#64748b; font-size:13px; }
+.bookings-empty { max-width:520px; margin:30px auto; text-align:center; }
+.empty-image { height:220px; margin-bottom:20px; border-radius:12px; background:linear-gradient(180deg,rgba(15,23,42,.05),rgba(15,23,42,.15)),url("../images/kerala.jpg") center/cover no-repeat; }
+.bookings-empty h2 { margin:0 0 8px; color:#0f172a; font-size:30px; }
+.bookings-empty p { margin:0 0 18px; color:#64748b; }
+.table-box table { width:100%; min-width:980px; border-collapse:collapse; }
+.table-box th { position:sticky; top:0; padding:14px; color:#475569; background:#f1f5f9; border-bottom:1px solid #e2e8f0; text-align:left; font-size:12px; letter-spacing:.3px; text-transform:uppercase; }
+.table-box td { padding:16px 14px; border-bottom:1px solid #eef2f7; color:#475569; font-size:14px; vertical-align:middle; }
+.table-box tbody tr:last-child td { border-bottom:0; }
+.table-box tbody tr:hover { background:#f8fafc; }
+.table-box td:nth-child(2) { color:#0f172a; font-weight:750; }
+.no-data { height:220px; text-align:center !important; }
+.no-data::before { content:"No bookings yet"; display:block; margin-bottom:6px; color:#0f172a; font-size:20px; font-weight:800; }
+.nav-links .active { color:#2563eb; background:#eff6ff; }
+@media (max-width:700px) {
+    .bookings-section { padding:40px 16px; }
+    .page-title h1 { font-size:30px; }
+    .booking-card-grid { grid-template-columns:1fr; }
+    .booking-card { grid-template-columns:1fr; }
+    .booking-card-image { min-height:180px; max-height:180px; }
 }

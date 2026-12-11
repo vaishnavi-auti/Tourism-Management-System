@@ -11,6 +11,46 @@ $message = "";
 $message_type = "";
 
 
+// ================= LOGGED-IN USER DETAILS =================
+
+$user_id = null;
+$user_name = "";
+$user_email = "";
+$user_phone = "";
+
+if (isset($_SESSION['user_id'])) {
+
+    $user_id = $_SESSION['user_id'];
+
+    $user_query = mysqli_prepare(
+        $conn,
+        "SELECT name, email, phone FROM users WHERE id = ?"
+    );
+
+    mysqli_stmt_bind_param(
+        $user_query,
+        "i",
+        $user_id
+    );
+
+    mysqli_stmt_execute($user_query);
+
+    $user_result = mysqli_stmt_get_result($user_query);
+
+    if ($user_result && mysqli_num_rows($user_result) == 1) {
+
+        $user_data = mysqli_fetch_assoc($user_result);
+
+        $user_name = $user_data['name'];
+        $user_email = $user_data['email'];
+        $user_phone = $user_data['phone'];
+
+    }
+
+    mysqli_stmt_close($user_query);
+}
+
+
 // ================= SELECTED PACKAGE =================
 
 // Get package name from URL
@@ -30,6 +70,21 @@ $packages_query = mysqli_query(
     "SELECT * FROM packages ORDER BY id DESC"
 );
 
+$selected_package_details = null;
+if ($selected_package !== "") {
+    $selected_stmt = mysqli_prepare(
+        $conn,
+        "SELECT package_name, destination, duration, price, description, image FROM packages WHERE package_name = ? LIMIT 1"
+    );
+    if ($selected_stmt) {
+        mysqli_stmt_bind_param($selected_stmt, "s", $selected_package);
+        mysqli_stmt_execute($selected_stmt);
+        $selected_result = mysqli_stmt_get_result($selected_stmt);
+        $selected_package_details = $selected_result ? mysqli_fetch_assoc($selected_result) : null;
+        mysqli_stmt_close($selected_stmt);
+    }
+}
+
 
 // ================= BOOKING =================
 
@@ -43,6 +98,12 @@ if (isset($_POST['book'])) {
     $persons = $_POST['persons'];
     $user_message = trim($_POST['message']);
 
+    if ($user_id !== null) {
+        $name = $user_name;
+        $email = $user_email;
+        $phone = $user_phone;
+    }
+
 
     // Keep selected package after form submission
     $selected_package = $package_name;
@@ -50,7 +111,7 @@ if (isset($_POST['book'])) {
 
     // ================= CHECK TRAVEL DATE =================
 
-    if (strtotime($travel_date) < strtotime(date("Y-m-d"))) {
+    if (empty($travel_date) || strtotime($travel_date) <= strtotime(date("Y-m-d"))) {
 
         $message = "Please select a future travel date.";
         $message_type = "error";
@@ -78,11 +139,6 @@ if (isset($_POST['book'])) {
 
 
         if ($stmt) {
-
-            $user_id = isset($_SESSION['user_id'])
-                ? $_SESSION['user_id']
-                : null;
-
 
             mysqli_stmt_bind_param(
                 $stmt,
@@ -147,12 +203,12 @@ if (isset($_POST['book'])) {
 
     <link
         rel="stylesheet"
-        href="css/style.css"
+        href="css/style.css?v=20261211-ui4"
     >
 
     <link
         rel="stylesheet"
-        href="css/booking.css"
+        href="css/booking.css?v=20261211-ui4"
     >
 
 </head>
@@ -255,6 +311,18 @@ if (isset($_POST['book'])) {
                 <li>
 
                     <a
+                        href="my-bookings.php"
+                        class="my-bookings-btn"
+                    >
+                        My Bookings
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a
                         href="logout.php"
                         class="logout-btn"
                     >
@@ -274,6 +342,18 @@ if (isset($_POST['book'])) {
                         class="login-btn"
                     >
                         Login
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a
+                        href="register.php"
+                        class="register-btn"
+                    >
+                        Register
                     </a>
 
                 </li>
@@ -327,6 +407,21 @@ if (isset($_POST['book'])) {
                 Start Your Journey
             </h2>
 
+            <?php if ($selected_package_details) { ?>
+                <div class="selected-package-summary">
+                    <?php if (!empty($selected_package_details['image'])) { ?>
+                        <img
+                            src="images/<?php echo htmlspecialchars($selected_package_details['image']); ?>"
+                            alt="<?php echo htmlspecialchars($selected_package_details['destination']); ?>"
+                        >
+                    <?php } ?>
+                    <span>Selected package</span>
+                    <h3><?php echo htmlspecialchars($selected_package_details['package_name']); ?></h3>
+                    <p><strong><?php echo htmlspecialchars($selected_package_details['destination']); ?></strong> · <?php echo htmlspecialchars($selected_package_details['duration']); ?></p>
+                    <div class="summary-price">₹<?php echo number_format((float)$selected_package_details['price'], 0); ?> <small>per package</small></div>
+                </div>
+            <?php } ?>
+
 
             <p>
                 Fill in the booking form and choose your favourite
@@ -338,7 +433,7 @@ if (isset($_POST['book'])) {
             <div class="booking-feature">
 
                 <h3>
-                    🌍 Beautiful Destinations
+                    Beautiful destinations
                 </h3>
 
                 <p>
@@ -352,7 +447,7 @@ if (isset($_POST['book'])) {
             <div class="booking-feature">
 
                 <h3>
-                    💰 Affordable Packages
+                    Packages for your plans
                 </h3>
 
                 <p>
@@ -366,7 +461,7 @@ if (isset($_POST['book'])) {
             <div class="booking-feature">
 
                 <h3>
-                    🛡️ Safe & Easy Booking
+                    Straightforward booking
                 </h3>
 
                 <p>
@@ -385,9 +480,8 @@ if (isset($_POST['book'])) {
         <div class="booking-box">
 
 
-            <h2>
-                Tour Booking Form
-            </h2>
+            <span class="form-kicker">Your trip details</span>
+            <h2>Complete your booking</h2>
 
 
 
@@ -420,13 +514,14 @@ if (isset($_POST['book'])) {
 
                 <!-- ================= PACKAGE ================= -->
 
-                <label>
+                <label for="package_name">
                     Choose Package
                 </label>
 
 
                 <select
                     name="package_name"
+                    id="package_name"
                     required
                 >
 
@@ -445,7 +540,6 @@ if (isset($_POST['book'])) {
 
                             <?php
 
-                            // Compare package names safely
                             $is_selected =
                                 strtolower(trim($selected_package))
                                 ===
@@ -504,7 +598,7 @@ if (isset($_POST['book'])) {
 
                 <!-- ================= NAME ================= -->
 
-                <label>
+                <label for="name">
                     Full Name
                 </label>
 
@@ -514,6 +608,7 @@ if (isset($_POST['book'])) {
                     name="name"
                     id="name"
                     placeholder="Enter your full name"
+                    value="<?php echo htmlspecialchars($user_name); ?>"
                     required
                 >
 
@@ -521,7 +616,7 @@ if (isset($_POST['book'])) {
 
                 <!-- ================= EMAIL ================= -->
 
-                <label>
+                <label for="email">
                     Email
                 </label>
 
@@ -531,6 +626,7 @@ if (isset($_POST['book'])) {
                     name="email"
                     id="email"
                     placeholder="Enter your email"
+                    value="<?php echo htmlspecialchars($user_email); ?>"
                     required
                 >
 
@@ -538,7 +634,7 @@ if (isset($_POST['book'])) {
 
                 <!-- ================= PHONE ================= -->
 
-                <label>
+                <label for="phone">
                     Phone Number
                 </label>
 
@@ -549,6 +645,7 @@ if (isset($_POST['book'])) {
                     id="phone"
                     placeholder="Enter 10 digit phone number"
                     maxlength="10"
+                    value="<?php echo htmlspecialchars($user_phone); ?>"
                     required
                 >
 
@@ -556,7 +653,7 @@ if (isset($_POST['book'])) {
 
                 <!-- ================= TRAVEL DATE ================= -->
 
-                <label>
+                <label for="travel_date">
                     Travel Date
                 </label>
 
@@ -573,7 +670,7 @@ if (isset($_POST['book'])) {
 
                 <!-- ================= PERSONS ================= -->
 
-                <label>
+                <label for="persons">
                     Number of Persons
                 </label>
 
@@ -592,13 +689,14 @@ if (isset($_POST['book'])) {
 
                 <!-- ================= MESSAGE ================= -->
 
-                <label>
+                <label for="booking-message">
                     Message
                 </label>
 
 
                 <textarea
                     name="message"
+                    id="booking-message"
                     rows="4"
                     placeholder="Any special requirements?"
                 ></textarea>
@@ -612,11 +710,12 @@ if (isset($_POST['book'])) {
                     name="book"
                     class="booking-btn"
                 >
-                    Book Now
+                    Confirm Booking
                 </button>
 
-
             </form>
+
+            <p class="booking-privacy">Your information is securely used only for booking purposes.</p>
 
 
         </div>
@@ -640,6 +739,7 @@ if (isset($_POST['book'])) {
 
 
 
+<script src="js/script.js"></script>
 <script src="js/booking.js"></script>
 
 
