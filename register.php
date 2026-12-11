@@ -3,47 +3,39 @@
 include "config/database.php";
 
 $message = "";
+$message_type = "error";
 
 if (isset($_POST['register'])) {
-
-    $name = $_POST['name'];
-    $email = $_POST['email'];
-    $phone = $_POST['phone'];
+    $name = trim($_POST['name']);
+    $email = strtolower(trim($_POST['email']));
+    $phone = trim($_POST['phone']);
     $password = $_POST['password'];
     $confirm_password = $_POST['confirm_password'];
 
-    // Check password
-    if ($password != $confirm_password) {
-
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $message = "Please enter a valid email address.";
+    } elseif (!preg_match('/^[0-9]{10}$/', $phone)) {
+        $message = "Please enter a valid 10-digit phone number.";
+    } elseif (strlen($password) < 8) {
+        $message = "Password must be at least 8 characters.";
+    } elseif ($password !== $confirm_password) {
         $message = "Passwords do not match!";
-
     } else {
-
-        // Check email already exists
-        $check = mysqli_query($conn, "SELECT * FROM users WHERE email='$email'");
-
-        if (mysqli_num_rows($check) > 0) {
-
+        $check = mysqli_prepare($conn, "SELECT id FROM users WHERE email = ? LIMIT 1");
+        mysqli_stmt_bind_param($check, "s", $email);
+        mysqli_stmt_execute($check);
+        mysqli_stmt_store_result($check);
+        if (mysqli_stmt_num_rows($check) > 0) {
             $message = "Email already registered!";
-
         } else {
-
-            // Secure password
             $hashed_password = password_hash($password, PASSWORD_DEFAULT);
-
-            $sql = "INSERT INTO users 
-                    (name, email, phone, password)
-                    VALUES
-                    ('$name', '$email', '$phone', '$hashed_password')";
-
-            if (mysqli_query($conn, $sql)) {
-
-                $message = "Registration successful!";
-
+            $insert = mysqli_prepare($conn, "INSERT INTO users (name, email, phone, password) VALUES (?, ?, ?, ?)");
+            mysqli_stmt_bind_param($insert, "ssss", $name, $email, $phone, $hashed_password);
+            if (mysqli_stmt_execute($insert)) {
+                $message = "Registration successful! You can now log in.";
+                $message_type = "success";
             } else {
-
                 $message = "Registration failed!";
-
             }
         }
     }
@@ -61,8 +53,8 @@ if (isset($_POST['register'])) {
 
     <title>Register - Tourism Management System</title>
 
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/register.css">
+    <link rel="stylesheet" href="css/style.css?v=20261211-ui3">
+    <link rel="stylesheet" href="css/register.css?v=20261211-ui3">
 
 </head>
 
@@ -94,16 +86,19 @@ if (isset($_POST['register'])) {
 
 
 <section class="register-section">
-
-    <div class="register-box">
-
-        <h2>Create Account</h2>
-
-        <p>Register to explore and book tour packages.</p>
+    <div class="auth-shell">
+        <div class="auth-visual register-visual">
+            <span>PLAN • DISCOVER • TRAVEL</span>
+            <h2>Your next memorable journey starts here.</h2>
+        </div>
+        <div class="register-box">
+            <a class="auth-logo" href="index.php">Tourism<span>MS</span></a>
+            <h1>Create account</h1>
+            <p>Join TourismMS and keep every journey organized.</p>
 
         <?php if ($message != "") { ?>
 
-            <div class="message">
+            <div class="register-alert <?php echo htmlspecialchars($message_type); ?>" role="status">
                 <?php echo $message; ?>
             </div>
 
@@ -112,9 +107,10 @@ if (isset($_POST['register'])) {
 
         <form method="POST">
 
-            <label>Full Name</label>
+            <label for="register-name">Full Name</label>
 
             <input
+                id="register-name"
                 type="text"
                 name="name"
                 placeholder="Enter your name"
@@ -122,9 +118,10 @@ if (isset($_POST['register'])) {
             >
 
 
-            <label>Email</label>
+            <label for="register-email">Email</label>
 
             <input
+                id="register-email"
                 type="email"
                 name="email"
                 placeholder="Enter your email"
@@ -132,9 +129,10 @@ if (isset($_POST['register'])) {
             >
 
 
-            <label>Phone Number</label>
+            <label for="register-phone">Phone Number</label>
 
             <input
+                id="register-phone"
                 type="text"
                 name="phone"
                 placeholder="Enter phone number"
@@ -142,24 +140,32 @@ if (isset($_POST['register'])) {
             >
 
 
-            <label>Password</label>
+            <label for="register-password">Password</label>
+            <div class="password-field">
+                <input
+                    id="register-password"
+                    type="password"
+                    name="password"
+                    placeholder="At least 8 characters"
+                    autocomplete="new-password"
+                    required
+                >
+                <button type="button" class="password-toggle" aria-label="Show password" aria-controls="register-password">Show</button>
+            </div>
 
-            <input
-                type="password"
-                name="password"
-                placeholder="Enter password"
-                required
-            >
 
-
-            <label>Confirm Password</label>
-
-            <input
-                type="password"
-                name="confirm_password"
-                placeholder="Confirm password"
-                required
-            >
+            <label for="confirm-password">Confirm Password</label>
+            <div class="password-field">
+                <input
+                    id="confirm-password"
+                    type="password"
+                    name="confirm_password"
+                    placeholder="Re-enter your password"
+                    autocomplete="new-password"
+                    required
+                >
+                <button type="button" class="password-toggle" aria-label="Show password" aria-controls="confirm-password">Show</button>
+            </div>
 
 
             <button type="submit" name="register">
@@ -174,8 +180,8 @@ if (isset($_POST['register'])) {
             <a href="login.php">Login</a>
         </p>
 
+        </div>
     </div>
-
 </section>
 
 
@@ -187,6 +193,7 @@ if (isset($_POST['register'])) {
 
 </footer>
 
+<script src="js/script.js"></script>
 </body>
 
 </html>

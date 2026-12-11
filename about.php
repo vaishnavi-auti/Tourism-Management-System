@@ -14,10 +14,10 @@ session_start();
     <title>About Us - TourismMS</title>
 
     <!-- Main CSS -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=20261211-ui3">
 
     <!-- About Page CSS -->
-    <link rel="stylesheet" href="css/about.css">
+    <link rel="stylesheet" href="css/about.css?v=20261211-ui3">
 
 </head>
 
@@ -113,10 +113,11 @@ session_start();
 
         <div class="about-title">
 
-            <h1>About TourismMS</h1>
+            <span class="about-kicker">ABOUT TOURISMMS</span>
+            <h1>Travel begins with a dream.</h1>
 
             <p>
-                Your trusted platform for discovering and planning memorable journeys.
+                We make it easier to turn the places you want to see into a journey you can plan.
             </p>
 
         </div>
@@ -124,30 +125,26 @@ session_start();
 
         <!-- ABOUT CONTENT -->
 
-        <div class="about-content">
+        <div class="about-story">
+            <div class="about-image">
+                <img src="images/kerala.jpg" alt="A quiet Kerala backwater surrounded by green landscape">
+                <span>Make space for the journey.</span>
+            </div>
+            <div class="about-content">
 
-            <h2>About Our Tourism Management System</h2>
+            <span class="about-kicker">OUR PURPOSE</span>
+            <h2>Good travel planning should feel simple.</h2>
 
             <p>
-                Tourism Management System is a web-based platform designed
-                to make travel planning simple, convenient and organized.
-                It helps users explore tourist destinations, view available
-                tour packages and make bookings easily.
+                TourismMS brings destinations and tour packages together so travellers can explore their options in one place.
             </p>
 
             <p>
-                Our system provides useful information about different
-                destinations and tour packages. Users can register,
-                login, select a package and submit their booking details
-                through an easy-to-use interface.
+                Compare the information that matters, choose a package that suits your plans, and keep your booking details accessible in your account.
             </p>
 
-            <p>
-                The system also provides an administrative section where
-                administrators can manage users, bookings, tour packages
-                and contact messages efficiently.
-            </p>
-
+            <a href="packages.php" class="btn">Explore tour packages</a>
+            </div>
         </div>
 
 
@@ -158,7 +155,8 @@ session_start();
 
             <div class="about-feature">
 
-                <h3>Easy Travel Planning</h3>
+                <span class="about-feature-number">01</span>
+                <h3>Explore with clarity</h3>
 
                 <p>
                     Explore destinations and tour packages in one place
@@ -170,7 +168,8 @@ session_start();
 
             <div class="about-feature">
 
-                <h3>Simple Booking</h3>
+                <span class="about-feature-number">02</span>
+                <h3>Plan in one place</h3>
 
                 <p>
                     Users can select a package and submit their travel
@@ -182,11 +181,11 @@ session_start();
 
             <div class="about-feature">
 
-                <h3>Efficient Management</h3>
+                <span class="about-feature-number">03</span>
+                <h3>Keep plans close</h3>
 
                 <p>
-                    Administrators can manage users, bookings, packages
-                    and customer messages efficiently.
+                    Sign in to revisit the travel details and bookings you have submitted.
                 </p>
 
             </div>
@@ -212,6 +211,7 @@ session_start();
 </footer>
 
 
+<script src="js/script.js"></script>
 </body>
 
 </html>

@@ -14,10 +14,10 @@ session_start();
     <title>Tourist Places - Tourism Management System</title>
 
     <!-- Main CSS -->
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=20261211-ui4">
 
     <!-- Places CSS -->
-    <link rel="stylesheet" href="css/places.css">
+    <link rel="stylesheet" href="css/places.css?v=20261211-ui4">
 
 </head>
 
@@ -85,6 +85,13 @@ session_start();
                 </li>
 
 
+                <li>
+                    <a href="my-bookings.php" class="my-bookings-btn">
+                        My Bookings
+                    </a>
+                </li>
+
+
                 <!-- Logout -->
 
                 <li>
@@ -104,6 +111,11 @@ session_start();
                 <li>
                     <a href="login.php" class="login-btn">
                         Login
+                    </a>
+                </li>
+                <li>
+                    <a href="register.php" class="register-btn">
+                        Register
                     </a>
                 </li>
 
@@ -169,10 +181,7 @@ session_start();
 
             <div class="tourist-image">
 
-                <img
-                    src="images/goa.jpg"
-                    alt="Goa"
-                >
+                <img src="images/goa.jpg" alt="Coastal scenery in Goa" loading="lazy" decoding="async">
 
             </div>
 
@@ -209,10 +218,7 @@ session_start();
 
             <div class="tourist-image">
 
-                <img
-                    src="images/manali.jpg"
-                    alt="Manali"
-                >
+                <img src="images/manali.jpg" alt="Snow-covered Himalayan peaks near Manali" loading="lazy" decoding="async">
 
             </div>
 
@@ -249,10 +255,7 @@ session_start();
 
             <div class="tourist-image">
 
-                <img
-                    src="images/kashmir.jpg"
-                    alt="Kashmir"
-                >
+                <img src="images/kashmir.jpg" alt="Kashmir's mountain landscape" loading="lazy" decoding="async">
 
             </div>
 
@@ -289,10 +292,7 @@ session_start();
 
             <div class="tourist-image">
 
-                <img
-                    src="images/rajasthan.jpg"
-                    alt="Rajasthan"
-                >
+                <img src="images/rajasthan.jpg" alt="Rajasthan's golden desert landscape" loading="lazy" decoding="async">
 
             </div>
 
@@ -329,10 +329,7 @@ session_start();
 
             <div class="tourist-image">
 
-                <img
-                    src="images/kerala.jpg"
-                    alt="Kerala"
-                >
+                <img src="images/kerala.jpg" alt="Kerala's tropical backwaters" loading="lazy" decoding="async">
 
             </div>
 
@@ -369,10 +366,7 @@ session_start();
 
             <div class="tourist-image">
 
-                <img
-                    src="images/andaman.jpg"
-                    alt="Andaman"
-                >
+                <img src="images/andaman.jpg" alt="Andaman's tropical beach and clear water" loading="lazy" decoding="async">
 
             </div>
 
@@ -419,6 +413,7 @@ session_start();
 </footer>
 
 
+<script src="js/script.js"></script>
 </body>
 
 </html>

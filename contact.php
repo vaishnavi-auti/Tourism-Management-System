@@ -4,6 +4,7 @@ session_start();
 include "config/database.php";
 
 $message = "";
+$message_type = "";
 
 if (isset($_POST['submit'])) {
 
@@ -15,6 +16,12 @@ if (isset($_POST['submit'])) {
     if (empty($name) || empty($email) || empty($subject) || empty($message_text)) {
 
         $message = "Please fill all fields.";
+        $message_type = "error";
+
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+
+        $message = "Please enter a valid email address.";
+        $message_type = "error";
 
     } else {
 
@@ -35,40 +42,15 @@ if (isset($_POST['submit'])) {
         if (mysqli_stmt_execute($stmt)) {
 
             $message = "Thank you! Your message has been submitted successfully.";
+            $message_type = "success";
 
         } else {
 
             $message = "Something went wrong. Please try again.";
+            $message_type = "error";
         }
 
         mysqli_stmt_close($stmt);
-    }
-}
-?>
-<?php
-session_start();
-
-include "config/database.php";
-
-$message = "";
-
-if (isset($_POST['submit'])) {
-
-    $name = trim($_POST['name']);
-    $email = trim($_POST['email']);
-    $subject = trim($_POST['subject']);
-    $message_text = trim($_POST['message']);
-
-    if (empty($name) || empty($email) || empty($subject) || empty($message_text)) {
-
-        $message = "Please fill all fields.";
-
-    } else {
-
-        // For now, display success message.
-        // Contact messages can be stored in database later if required.
-
-        $message = "Thank you! Your message has been submitted successfully.";
     }
 }
 ?>
@@ -83,8 +65,8 @@ if (isset($_POST['submit'])) {
 
     <title>Contact Us - Tourism Management System</title>
 
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/contact.css">
+    <link rel="stylesheet" href="css/style.css?v=20261211-ui3">
+    <link rel="stylesheet" href="css/contact.css?v=20261211-ui3">
 
 </head>
 
@@ -169,7 +151,7 @@ if (isset($_POST['submit'])) {
 
         <?php if (!empty($message)) { ?>
 
-            <div class="success-message">
+            <div class="contact-alert <?php echo htmlspecialchars($message_type); ?>" role="status">
                 <?php echo htmlspecialchars($message); ?>
             </div>
 
@@ -180,27 +162,20 @@ if (isset($_POST['submit'])) {
 
             <div class="contact-info">
 
-                <h2>Get In Touch</h2>
-
+                <span class="contact-kicker">We’re here to help</span>
+                <h2>Talk to our travel team</h2>
                 <p>
-                    We are here to help you with your
-                    tourism and booking related queries.
+                    Questions about a destination or an existing booking? Send us a message and include your booking number when relevant.
                 </p>
 
-                <p>
-                    <strong>Email:</strong>
-                    tourismms@gmail.com
-                </p>
-
-                <p>
-                    <strong>Phone:</strong>
-                    +91 9876543210
-                </p>
-
-                <p>
-                    <strong>Location:</strong>
-                    Maharashtra, India
-                </p>
+                <div class="contact-info-item">
+                    <span class="contact-info-mark">01</span>
+                    <div><strong>Booking support</strong><span>Help with package and reservation questions</span></div>
+                </div>
+                <div class="contact-info-item">
+                    <span class="contact-info-mark">02</span>
+                    <div><strong>Share the details</strong><span>We’ll follow up using the email in your message</span></div>
+                </div>
 
             </div>
 
@@ -209,29 +184,34 @@ if (isset($_POST['submit'])) {
 
                 <form method="POST" action="">
 
-                    <label>Name</label>
+                    <label for="contact-name">Name</label>
 
                     <input
+                        id="contact-name"
                         type="text"
                         name="name"
                         placeholder="Enter your name"
+                        autocomplete="name"
                         required
                     >
 
 
-                    <label>Email</label>
+                    <label for="contact-email">Email</label>
 
                     <input
+                        id="contact-email"
                         type="email"
                         name="email"
                         placeholder="Enter your email"
+                        autocomplete="email"
                         required
                     >
 
 
-                    <label>Subject</label>
+                    <label for="contact-subject">Subject</label>
 
                     <input
+                        id="contact-subject"
                         type="text"
                         name="subject"
                         placeholder="Enter subject"
@@ -239,9 +219,10 @@ if (isset($_POST['submit'])) {
                     >
 
 
-                    <label>Message</label>
+                    <label for="contact-message">Message</label>
 
                     <textarea
+                        id="contact-message"
                         name="message"
                         rows="5"
                         placeholder="Enter your message"
@@ -272,6 +253,7 @@ if (isset($_POST['submit'])) {
 
 </footer>
 
+<script src="js/script.js"></script>
 </body>
 
 </html>

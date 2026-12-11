@@ -7,10 +7,16 @@ include "config/database.php";
 
 // Fetch all packages from database
 
-$query = mysqli_query(
-    $conn,
-    "SELECT * FROM packages ORDER BY id DESC"
-);
+$search = isset($_GET['search']) ? trim($_GET['search']) : "";
+if ($search !== "") {
+    $like = "%" . $search . "%";
+    $stmt = mysqli_prepare($conn, "SELECT * FROM packages WHERE package_name LIKE ? OR destination LIKE ? OR duration LIKE ? OR description LIKE ? ORDER BY id DESC");
+    mysqli_stmt_bind_param($stmt, "ssss", $like, $like, $like, $like);
+    mysqli_stmt_execute($stmt);
+    $query = mysqli_stmt_get_result($stmt);
+} else {
+    $query = mysqli_query($conn, "SELECT * FROM packages ORDER BY id DESC");
+}
 
 ?>
 
@@ -25,9 +31,9 @@ $query = mysqli_query(
 
     <title>Tour Packages - Tourism Management System</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=20261211-ui4">
 
-    <link rel="stylesheet" href="css/packages.css">
+    <link rel="stylesheet" href="css/packages.css?v=20261211-ui4">
 
 </head>
 
@@ -105,6 +111,12 @@ $query = mysqli_query(
 
 
                 <li>
+                    <a href="my-bookings.php" class="my-bookings-btn">
+                        My Bookings
+                    </a>
+                </li>
+
+                <li>
 
                     <a
                         href="logout.php"
@@ -118,6 +130,10 @@ $query = mysqli_query(
 
             <?php } else { ?>
 
+
+                <li>
+                    <a href="register.php" class="register-btn">Register</a>
+                </li>
 
                 <li>
 
@@ -175,6 +191,12 @@ $query = mysqli_query(
         Select from our exciting and affordable tour packages.
     </p>
 
+    <form class="package-search" method="GET">
+        <input type="search" name="search" value="<?php echo htmlspecialchars($search); ?>" placeholder="Search packages or destinations" aria-label="Search tour packages">
+        <button type="submit" class="btn">Search</button>
+        <?php if ($search !== "") { ?><a href="packages.php" class="btn btn-secondary">Clear search</a><?php } ?>
+    </form>
+
 
 
     <div class="packages-container">
@@ -202,6 +224,8 @@ $query = mysqli_query(
                             <img
                                 src="images/<?php echo htmlspecialchars($package['image']); ?>"
                                 alt="<?php echo htmlspecialchars($package['package_name']); ?>"
+                                loading="lazy"
+                                decoding="async"
                             >
 
 
@@ -243,8 +267,6 @@ $query = mysqli_query(
 
                         <p class="package-location">
 
-                            📍
-
                             <?php
                             echo htmlspecialchars(
                                 $package['destination']
@@ -275,8 +297,6 @@ $query = mysqli_query(
 
 
                             <span>
-
-                                📅
 
                                 <?php
                                 echo htmlspecialchars(
@@ -328,13 +348,9 @@ $query = mysqli_query(
 
             <div class="no-packages">
 
-                <h2>
-                    No Tour Packages Available
-                </h2>
-
-                <p>
-                    Please check again later for available tour packages.
-                </p>
+                <h2><?php echo $search !== "" ? "No packages match your search" : "No tour packages available yet"; ?></h2>
+                <p><?php echo $search !== "" ? "Try another destination or clear your search to see all available packages." : "Please check back soon for new journeys."; ?></p>
+                <?php if ($search !== "") { ?><a href="packages.php" class="btn">Show all packages</a><?php } ?>
 
             </div>
 
@@ -359,6 +375,7 @@ $query = mysqli_query(
 </footer>
 
 
+<script src="js/script.js"></script>
 </body>
 
 </html>
