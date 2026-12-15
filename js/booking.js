@@ -13,7 +13,7 @@ function validateBookingForm() {
         alert("Number of persons must be between 1 and 20.");
         return false;
     }
-    if (travelDate && new Date(travelDate + "T00:00:00") < today) {
+    if (travelDate && new Date(travelDate + "T00:00:00") <= today) {
         alert("Please select a future travel date.");
         return false;
     }

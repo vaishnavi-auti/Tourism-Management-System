@@ -2,65 +2,77 @@
 
 session_start();
 
-include "config/database.php";
+$selected_package = "";
+if (isset($_GET['package']) && is_string($_GET['package'])) {
+    $selected_package = trim($_GET['package']);
+}
 
+$user_id = filter_var($_SESSION['user_id'] ?? null, FILTER_VALIDATE_INT);
+if ($user_id === false || $user_id < 1) {
+    $requested_package = $selected_package;
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['package_name']) && is_string($_POST['package_name'])) {
+        $requested_package = trim($_POST['package_name']);
+    }
+
+    unset($_SESSION['booking_package_after_login']);
+    if ($requested_package !== "" && strlen($requested_package) <= 150) {
+        $_SESSION['booking_package_after_login'] = $requested_package;
+    }
+
+    header("Location: login.php?booking_required=1");
+    exit();
+}
+
+include "config/database.php";
 
 // ================= MESSAGE =================
 
 $message = "";
 $message_type = "";
 
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
 
 // ================= LOGGED-IN USER DETAILS =================
 
-$user_id = null;
 $user_name = "";
 $user_email = "";
 $user_phone = "";
+$form_name = "";
+$form_email = "";
+$form_phone = "";
 
-if (isset($_SESSION['user_id'])) {
+$user_query = mysqli_prepare(
+    $conn,
+    "SELECT name, email, phone FROM users WHERE id = ?"
+);
 
-    $user_id = $_SESSION['user_id'];
+mysqli_stmt_bind_param(
+    $user_query,
+    "i",
+    $user_id
+);
 
-    $user_query = mysqli_prepare(
-        $conn,
-        "SELECT name, email, phone FROM users WHERE id = ?"
-    );
+mysqli_stmt_execute($user_query);
 
-    mysqli_stmt_bind_param(
-        $user_query,
-        "i",
-        $user_id
-    );
+$user_result = mysqli_stmt_get_result($user_query);
+$user_data = $user_result ? mysqli_fetch_assoc($user_result) : null;
+mysqli_stmt_close($user_query);
 
-    mysqli_stmt_execute($user_query);
-
-    $user_result = mysqli_stmt_get_result($user_query);
-
-    if ($user_result && mysqli_num_rows($user_result) == 1) {
-
-        $user_data = mysqli_fetch_assoc($user_result);
-
-        $user_name = $user_data['name'];
-        $user_email = $user_data['email'];
-        $user_phone = $user_data['phone'];
-
-    }
-
-    mysqli_stmt_close($user_query);
+if (!$user_data) {
+    unset($_SESSION['user_id'], $_SESSION['user_name'], $_SESSION['user_email']);
+    header("Location: login.php?booking_required=1");
+    exit();
 }
 
+$user_name = $user_data['name'];
+$user_email = $user_data['email'];
+$user_phone = $user_data['phone'];
 
-// ================= SELECTED PACKAGE =================
-
-// Get package name from URL
-$selected_package = "";
-
-if (isset($_GET['package'])) {
-
-    $selected_package = trim($_GET['package']);
-
-}
+$form_name = $user_name;
+$form_email = $user_email;
+$form_phone = $user_phone;
 
 
 // ================= FETCH PACKAGES =================
@@ -88,97 +100,111 @@ if ($selected_package !== "") {
 
 // ================= BOOKING =================
 
+if (isset($_GET['submitted'])) {
+    $message = "Your booking request was submitted and is waiting for review. Track its status from My Bookings.";
+    $message_type = "success";
+}
+
 if (isset($_POST['book'])) {
 
-    $package_name = trim($_POST['package_name']);
-    $name = trim($_POST['name']);
-    $email = trim($_POST['email']);
-    $phone = trim($_POST['phone']);
-    $travel_date = $_POST['travel_date'];
-    $persons = $_POST['persons'];
-    $user_message = trim($_POST['message']);
+    $package_name = isset($_POST['package_name']) && is_string($_POST['package_name']) ? trim($_POST['package_name']) : "";
+    $form_name = isset($_POST['name']) && is_string($_POST['name']) ? trim($_POST['name']) : "";
+    $form_email = isset($_POST['email']) && is_string($_POST['email']) ? strtolower(trim($_POST['email'])) : "";
+    $form_phone = isset($_POST['phone']) && is_string($_POST['phone']) ? trim($_POST['phone']) : "";
+    $travel_date = isset($_POST['travel_date']) && is_string($_POST['travel_date']) ? trim($_POST['travel_date']) : "";
+    $persons = filter_var($_POST['persons'] ?? null, FILTER_VALIDATE_INT);
+    $user_message = isset($_POST['message']) && is_string($_POST['message']) ? trim($_POST['message']) : "";
 
-    if ($user_id !== null) {
-        $name = $user_name;
-        $email = $user_email;
-        $phone = $user_phone;
-    }
+    $form_name = $user_name;
+    $form_email = $user_email;
+    $form_phone = $user_phone;
 
-
-    // Keep selected package after form submission
     $selected_package = $package_name;
 
-
-    // ================= CHECK TRAVEL DATE =================
-
-    if (empty($travel_date) || strtotime($travel_date) <= strtotime(date("Y-m-d"))) {
-
-        $message = "Please select a future travel date.";
+    $csrf_token = $_POST['csrf_token'] ?? "";
+    if (!is_string($csrf_token) || !hash_equals($_SESSION['csrf_token'], $csrf_token)) {
+        $message = "Your session expired. Refresh the page and submit your request again.";
         $message_type = "error";
-
+    } elseif ($package_name === "" || strlen($package_name) > 150 || $form_name === "" || strlen($form_name) > 100 || strlen($form_email) > 100 || !filter_var($form_email, FILTER_VALIDATE_EMAIL) || !preg_match('/^[0-9]{10}$/', $form_phone)) {
+        $message = "Enter a valid package, name, email address, and 10-digit phone number.";
+        $message_type = "error";
+    } elseif ($persons === false || $persons < 1 || $persons > 20) {
+        $message = "Number of travellers must be between 1 and 20.";
+        $message_type = "error";
+    } elseif (strlen($user_message) > 2000) {
+        $message = "The special requirements message must be 2,000 characters or fewer.";
+        $message_type = "error";
     } else {
+        $travel_date_value = DateTime::createFromFormat('!Y-m-d', $travel_date);
+        $valid_travel_date = $travel_date_value && $travel_date_value->format('Y-m-d') === $travel_date && $travel_date > date('Y-m-d');
 
-
-        // ================= INSERT BOOKING =================
-
-        $sql = "INSERT INTO bookings
-                (
-                    user_id,
-                    package_name,
-                    name,
-                    email,
-                    phone,
-                    travel_date,
-                    persons,
-                    message
-                )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-
-
-        $stmt = mysqli_prepare($conn, $sql);
-
-
-        if ($stmt) {
-
-            mysqli_stmt_bind_param(
-                $stmt,
-                "isssssis",
-                $user_id,
-                $package_name,
-                $name,
-                $email,
-                $phone,
-                $travel_date,
-                $persons,
-                $user_message
-            );
-
-
-            if (mysqli_stmt_execute($stmt)) {
-
-                $message = "Booking successful! We will contact you soon.";
-                $message_type = "success";
-
-            } else {
-
-                $message = "Booking failed. Please try again.";
-                $message_type = "error";
-
-            }
-
-
-            mysqli_stmt_close($stmt);
-
-
-        } else {
-
-            $message = "Something went wrong. Please try again.";
+        if (!$valid_travel_date) {
+            $message = "Please select a valid future travel date.";
             $message_type = "error";
+        } else {
+            $package_stmt = mysqli_prepare($conn, "SELECT package_name, price FROM packages WHERE package_name = ? ORDER BY id DESC LIMIT 1");
+            mysqli_stmt_bind_param($package_stmt, "s", $package_name);
+            mysqli_stmt_execute($package_stmt);
+            $package_result = mysqli_stmt_get_result($package_stmt);
+            $booking_package = $package_result ? mysqli_fetch_assoc($package_result) : null;
+            mysqli_stmt_close($package_stmt);
 
+            if (!$booking_package) {
+                $message = "That tour package is no longer available. Please choose another package.";
+                $message_type = "error";
+            } else {
+                $price_per_person = (float)$booking_package['price'];
+                $total_amount = $price_per_person * $persons;
+                mysqli_begin_transaction($conn);
+
+                $insert_stmt = mysqli_prepare(
+                    $conn,
+                    "INSERT INTO bookings (user_id, package_name, name, email, phone, travel_date, persons, message, status, price_per_person, total_amount)
+                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?)"
+                );
+                mysqli_stmt_bind_param(
+                    $insert_stmt,
+                    "isssssisdd",
+                    $user_id,
+                    $package_name,
+                    $form_name,
+                    $form_email,
+                    $form_phone,
+                    $travel_date,
+                    $persons,
+                    $user_message,
+                    $price_per_person,
+                    $total_amount
+                );
+
+                if (mysqli_stmt_execute($insert_stmt)) {
+                    $booking_id = mysqli_insert_id($conn);
+                    $history_stmt = mysqli_prepare(
+                        $conn,
+                        "INSERT INTO booking_status_history (booking_id, old_status, new_status, changed_by, changed_by_id, note)
+                         VALUES (?, NULL, 'pending', 'customer', ?, 'Booking request submitted.')"
+                    );
+                    mysqli_stmt_bind_param($history_stmt, "ii", $booking_id, $user_id);
+                    $history_saved = mysqli_stmt_execute($history_stmt);
+                    mysqli_stmt_close($history_stmt);
+                    mysqli_stmt_close($insert_stmt);
+
+                    if ($history_saved) {
+                        mysqli_commit($conn);
+                        header("Location: my-bookings.php?submitted=1");
+                        exit();
+                    }
+                } else {
+                    mysqli_stmt_close($insert_stmt);
+                }
+
+                mysqli_rollback($conn);
+                error_log("Booking request could not be saved: " . mysqli_error($conn));
+                $message = "We could not submit your booking request. Please try again.";
+                $message_type = "error";
+            }
         }
-
     }
-
 }
 
 ?>
@@ -206,10 +232,7 @@ if (isset($_POST['book'])) {
         href="css/style.css?v=20261211-ui4"
     >
 
-    <link
-        rel="stylesheet"
-        href="css/booking.css?v=20261211-ui4"
-    >
+    <link rel="stylesheet" href="css/booking.css?v=20261215-workflow">
 
 </head>
 
@@ -418,7 +441,7 @@ if (isset($_POST['book'])) {
                     <span>Selected package</span>
                     <h3><?php echo htmlspecialchars($selected_package_details['package_name']); ?></h3>
                     <p><strong><?php echo htmlspecialchars($selected_package_details['destination']); ?></strong> · <?php echo htmlspecialchars($selected_package_details['duration']); ?></p>
-                    <div class="summary-price">₹<?php echo number_format((float)$selected_package_details['price'], 0); ?> <small>per package</small></div>
+                    <div class="summary-price">₹<?php echo number_format((float)$selected_package_details['price'], 2); ?> <small>per traveller</small></div>
                 </div>
             <?php } ?>
 
@@ -511,6 +534,7 @@ if (isset($_POST['book'])) {
                 onsubmit="return validateBookingForm();"
             >
 
+                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
 
                 <!-- ================= PACKAGE ================= -->
 
@@ -608,7 +632,8 @@ if (isset($_POST['book'])) {
                     name="name"
                     id="name"
                     placeholder="Enter your full name"
-                    value="<?php echo htmlspecialchars($user_name); ?>"
+                    value="<?php echo htmlspecialchars($form_name); ?>"
+                    maxlength="100"
                     required
                 >
 
@@ -626,7 +651,8 @@ if (isset($_POST['book'])) {
                     name="email"
                     id="email"
                     placeholder="Enter your email"
-                    value="<?php echo htmlspecialchars($user_email); ?>"
+                    value="<?php echo htmlspecialchars($form_email); ?>"
+                    maxlength="100"
                     required
                 >
 
@@ -645,7 +671,9 @@ if (isset($_POST['book'])) {
                     id="phone"
                     placeholder="Enter 10 digit phone number"
                     maxlength="10"
-                    value="<?php echo htmlspecialchars($user_phone); ?>"
+                    pattern="[0-9]{10}"
+                    inputmode="numeric"
+                    value="<?php echo htmlspecialchars($form_phone); ?>"
                     required
                 >
 
@@ -662,7 +690,7 @@ if (isset($_POST['book'])) {
                     type="date"
                     name="travel_date"
                     id="travel_date"
-                    min="<?php echo date('Y-m-d'); ?>"
+                    min="<?php echo date('Y-m-d', strtotime('+1 day')); ?>"
                     required
                 >
 
@@ -699,6 +727,7 @@ if (isset($_POST['book'])) {
                     id="booking-message"
                     rows="4"
                     placeholder="Any special requirements?"
+                    maxlength="2000"
                 ></textarea>
 
 
@@ -710,7 +739,7 @@ if (isset($_POST['book'])) {
                     name="book"
                     class="booking-btn"
                 >
-                    Confirm Booking
+                    Submit booking request
                 </button>
 
             </form>

@@ -15,48 +15,55 @@ if (!isset($_SESSION['admin_id'])) {
 // ================= SEARCH =================
 
 $search = "";
+$allowed_statuses = array('needs_review', 'pending', 'confirmed', 'rejected', 'cancellation_requested', 'cancelled', 'completed');
+$status_filter = isset($_GET['status']) && in_array($_GET['status'], $allowed_statuses, true) ? $_GET['status'] : "";
 
 if (isset($_GET['search'])) {
-    $search = trim($_GET['search']);
+    $search = is_string($_GET['search']) ? trim($_GET['search']) : "";
 }
 
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
 
 // ================= GET BOOKINGS =================
 
-if ($search != "") {
+$conditions = array();
+$search_value = "%" . $search . "%";
+if ($search !== "") {
+    $conditions[] = "(package_name LIKE ? OR name LIKE ? OR email LIKE ? OR phone LIKE ?)";
+}
+if ($status_filter !== "") {
+    $conditions[] = $status_filter === 'needs_review'
+        ? "status IN ('pending', 'cancellation_requested')"
+        : "status = ?";
+}
+$where_clause = count($conditions) > 0 ? " WHERE " . implode(" AND ", $conditions) : "";
 
-    $search_value = "%" . $search . "%";
+$sql = "SELECT * FROM bookings" . $where_clause . " ORDER BY booking_date DESC, id DESC";
+$stmt = mysqli_prepare($conn, $sql);
+$bind_status = $status_filter !== "" && $status_filter !== 'needs_review';
 
-    $sql = "SELECT *
-            FROM bookings
-            WHERE package_name LIKE ?
-            OR name LIKE ?
-            OR email LIKE ?
-            OR phone LIKE ?
-            ORDER BY id DESC";
-
-    $stmt = mysqli_prepare($conn, $sql);
-
-    mysqli_stmt_bind_param(
-        $stmt,
-        "ssss",
-        $search_value,
-        $search_value,
-        $search_value,
-        $search_value
-    );
-
+if ($stmt) {
+    if ($search !== "" && $bind_status) {
+        mysqli_stmt_bind_param($stmt, "sssss", $search_value, $search_value, $search_value, $search_value, $status_filter);
+    } elseif ($search !== "") {
+        mysqli_stmt_bind_param($stmt, "ssss", $search_value, $search_value, $search_value, $search_value);
+    } elseif ($bind_status) {
+        mysqli_stmt_bind_param($stmt, "s", $status_filter);
+    }
     mysqli_stmt_execute($stmt);
-
     $result = mysqli_stmt_get_result($stmt);
-
 } else {
+    $result = false;
+}
 
-    $sql = "SELECT *
-            FROM bookings
-            ORDER BY id DESC";
-
-    $result = mysqli_query($conn, $sql);
+$status_counts_result = mysqli_query($conn, "SELECT status, COUNT(*) AS total FROM bookings GROUP BY status");
+$status_counts = array();
+if ($status_counts_result) {
+    while ($status_count = mysqli_fetch_assoc($status_counts_result)) {
+        $status_counts[$status_count['status']] = (int)$status_count['total'];
+    }
 }
 
 ?>
@@ -82,7 +89,7 @@ if ($search != "") {
 
     <link
         rel="stylesheet"
-        href="../css/admin-bookings.css?v=20261211-ui3"
+        href="../css/admin-bookings.css?v=20261215-workflow"
     >
 
 </head>
@@ -178,7 +185,11 @@ if ($search != "") {
 
         <?php } ?>
 
-
+        <?php if (isset($_GET['updated'])) { ?>
+                <div class="booking-message <?php echo $_GET['updated'] === 'success' ? 'success' : 'error'; ?>" role="status">
+                    <?php echo $_GET['updated'] === 'success' ? 'Booking status updated.' : 'Booking status could not be updated.'; ?>
+            </div>
+        <?php } ?>
 
         <!-- ================= SEARCH ================= -->
 
@@ -193,18 +204,24 @@ if ($search != "") {
                     value="<?php echo htmlspecialchars($search); ?>"
                 >
 
+                <select name="status" aria-label="Filter by booking status">
+                    <option value="">All statuses</option>
+                    <?php foreach ($allowed_statuses as $status_option) { ?>
+                        <option value="<?php echo htmlspecialchars($status_option); ?>" <?php echo $status_filter === $status_option ? 'selected' : ''; ?>>
+                            <?php echo htmlspecialchars($status_option === 'needs_review' ? 'Needs review' : ucwords(str_replace('_', ' ', $status_option))); ?>
+                            (<?php echo $status_option === 'needs_review' ? (($status_counts['pending'] ?? 0) + ($status_counts['cancellation_requested'] ?? 0)) : ($status_counts[$status_option] ?? 0); ?>)
+                        </option>
+                    <?php } ?>
+                </select>
 
                 <button type="submit">
                     Search
                 </button>
 
 
-                <?php if ($search != "") { ?>
+                <?php if ($search !== "" || $status_filter !== "") { ?>
 
-                    <a
-                        href="bookings.php"
-                        class="clear-search"
-                    >
+                    <a href="bookings.php" class="clear-search">
                         Clear
                     </a>
 
@@ -250,9 +267,13 @@ if ($search != "") {
                             Travel Date
                         </th>
 
+                        <th>Status</th>
+
                         <th>
                             Persons
                         </th>
+
+                        <th>Total</th>
 
                         <th>
                             Message
@@ -369,6 +390,11 @@ if ($search != "") {
 
                         </td>
 
+                        <td>
+                            <span class="booking-status status-<?php echo htmlspecialchars($booking['status']); ?>">
+                                <?php echo htmlspecialchars(ucwords(str_replace('_', ' ', $booking['status']))); ?>
+                            </span>
+                        </td>
 
 
                         <!-- PERSONS -->
@@ -381,6 +407,10 @@ if ($search != "") {
                             );
                             ?>
 
+                        </td>
+
+                        <td>
+                            <?php echo $booking['total_amount'] === null ? '—' : '₹' . number_format((float)$booking['total_amount'], 2); ?>
                         </td>
 
 
@@ -439,12 +469,11 @@ if ($search != "") {
                             </a>
 
 
-                            <a
-                                href="delete-booking.php?id=<?php echo $booking['id']; ?>"
-                                class="delete-btn"
-                            >
-                                Delete
-                            </a>
+                            <form method="POST" action="delete-booking.php" class="inline-action-form" onsubmit="return confirm('Permanently delete this booking and its status history?');">
+                                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
+                                <input type="hidden" name="id" value="<?php echo (int)$booking['id']; ?>">
+                                <button type="submit" class="delete-btn">Delete</button>
+                            </form>
 
                         </td>
 
@@ -462,7 +491,7 @@ if ($search != "") {
                     <tr>
 
                         <td
-                            colspan="10"
+                            colspan="12"
                             class="no-data"
                         >
                             No bookings found.

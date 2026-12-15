@@ -11,14 +11,17 @@ if (!isset($_SESSION['admin_id'])) {
 }
 
 
-// Check booking ID
-if (!isset($_GET['id']) || empty($_GET['id'])) {
-    header("Location: bookings.php");
-    exit();
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
-$booking_id = intval($_GET['id']);
+$csrf_token = $_POST['csrf_token'] ?? "";
+$booking_id = filter_var($_POST['id'] ?? null, FILTER_VALIDATE_INT);
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !is_string($csrf_token) || !hash_equals($_SESSION['csrf_token'], $csrf_token) || $booking_id === false || $booking_id < 1) {
+    header("Location: bookings.php?deleted=error");
+    exit();
+}
 
 // Delete booking
 $sql = "DELETE FROM bookings WHERE id = ?";

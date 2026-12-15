@@ -10,6 +10,9 @@ if (!isset($_SESSION['admin_id'])) {
     exit();
 }
 
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
 
 // ================= CHECK BOOKING ID =================
 
@@ -57,6 +60,26 @@ $booking_date = date(
     strtotime($booking['booking_date'])
 );
 
+$history_stmt = mysqli_prepare(
+    $conn,
+    "SELECT old_status, new_status, changed_by, note, changed_at
+     FROM booking_status_history WHERE booking_id = ? ORDER BY changed_at DESC, id DESC"
+);
+mysqli_stmt_bind_param($history_stmt, "i", $booking_id);
+mysqli_stmt_execute($history_stmt);
+$history_result = mysqli_stmt_get_result($history_stmt);
+
+$workflow_message = "";
+if (isset($_GET['updated'])) {
+    if ($_GET['updated'] === 'success') {
+        $workflow_message = "Booking status updated successfully.";
+    } elseif ($_GET['updated'] === 'invalid') {
+        $workflow_message = "That action is not available for the current booking status. Reopen the booking to review its latest status.";
+    } else {
+        $workflow_message = "The booking could not be updated. Please try again.";
+    }
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -75,9 +98,9 @@ $booking_date = date(
 
     <link rel="stylesheet" href="../css/style.css?v=20261211-ui3">
 
-    <link rel="stylesheet" href="../css/admin-bookings.css?v=20261211-ui3">
+    <link rel="stylesheet" href="../css/admin-bookings.css?v=20261215-workflow">
 
-    <link rel="stylesheet" href="../css/admin-view-booking.css?v=20261211-ui3">
+    <link rel="stylesheet" href="../css/admin-view-booking.css?v=20261215-workflow">
 
 </head>
 
@@ -132,9 +155,22 @@ $booking_date = date(
 
         </div>
 
+        <?php if ($workflow_message !== "") { ?>
+            <div class="booking-message <?php echo isset($_GET['updated']) && $_GET['updated'] === 'success' ? 'success' : 'error'; ?>" role="status">
+                <?php echo htmlspecialchars($workflow_message); ?>
+            </div>
+        <?php } ?>
 
         <div class="booking-details-box">
 
+            <div class="detail-row">
+                <div class="detail-label">Current status</div>
+                <div class="detail-value">
+                    <span class="booking-status status-<?php echo htmlspecialchars($booking['status']); ?>">
+                        <?php echo htmlspecialchars(ucwords(str_replace('_', ' ', $booking['status']))); ?>
+                    </span>
+                </div>
+            </div>
 
             <div class="detail-row">
 
@@ -304,10 +340,60 @@ $booking_date = date(
 
             </div>
 
+            <?php if ($booking['total_amount'] !== null) { ?>
+                <div class="detail-row">
+                    <div class="detail-label">Quoted total</div>
+                    <div class="detail-value">₹<?php echo number_format((float)$booking['total_amount'], 2); ?> (₹<?php echo number_format((float)$booking['price_per_person'], 2); ?> per traveller)</div>
+                </div>
+            <?php } ?>
+
+            <?php if (!empty($booking['admin_note'])) { ?>
+                <div class="detail-row">
+                    <div class="detail-label">Latest team note</div>
+                    <div class="detail-value"><?php echo nl2br(htmlspecialchars($booking['admin_note'])); ?></div>
+                </div>
+            <?php } ?>
 
             <!-- ================= BACK BUTTON ================= -->
 
             <div class="details-actions">
+
+                <?php
+                $available_actions = array();
+                if ($booking['status'] === 'pending') {
+                    $available_actions = array(
+                        'confirm' => 'Confirm booking',
+                        'reject' => 'Reject booking'
+                    );
+                } elseif ($booking['status'] === 'confirmed') {
+                    $available_actions = array('complete' => 'Mark completed');
+                } elseif ($booking['status'] === 'cancellation_requested') {
+                    $available_actions = array(
+                        'approve_cancellation' => 'Approve cancellation',
+                        'deny_cancellation' => 'Decline cancellation'
+                    );
+                }
+                ?>
+                <?php if (count($available_actions) > 0) { ?>
+                    <section class="booking-admin-actions" aria-label="Booking actions">
+                        <h2>Review booking</h2>
+                        <p>Changes are recorded in the booking history and shown to the customer.</p>
+                        <?php foreach ($available_actions as $action_value => $action_label) { ?>
+                            <form method="POST" action="update-booking.php" class="booking-status-form">
+                                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
+                                <input type="hidden" name="booking_id" value="<?php echo (int)$booking['id']; ?>">
+                                <input type="hidden" name="action" value="<?php echo htmlspecialchars($action_value); ?>">
+                                <label for="admin-note-<?php echo htmlspecialchars($action_value); ?>">
+                                    <?php echo in_array($action_value, array('reject', 'deny_cancellation'), true) ? 'Reason (required)' : 'Note to customer (optional)'; ?>
+                                </label>
+                                <textarea id="admin-note-<?php echo htmlspecialchars($action_value); ?>" name="admin_note" maxlength="2000" <?php echo in_array($action_value, array('reject', 'deny_cancellation'), true) ? 'required' : ''; ?> placeholder="Add a short update for the customer"></textarea>
+                                <button type="submit" class="status-action status-action-<?php echo htmlspecialchars($action_value); ?>">
+                                    <?php echo htmlspecialchars($action_label); ?>
+                                </button>
+                            </form>
+                        <?php } ?>
+                    </section>
+                <?php } ?>
 
                 <a
                     href="bookings.php"
@@ -320,6 +406,26 @@ $booking_date = date(
 
 
         </div>
+    <section class="booking-history">
+        <h2>Status history</h2>
+        <?php if ($history_result && mysqli_num_rows($history_result) > 0) { ?>
+            <ol>
+                <?php while ($history = mysqli_fetch_assoc($history_result)) { ?>
+                    <li>
+                        <div>
+                            <strong><?php echo htmlspecialchars(ucwords(str_replace('_', ' ', $history['new_status']))); ?></strong>
+                            <span><?php echo htmlspecialchars(ucfirst($history['changed_by'])); ?> · <?php echo date("d M Y, h:i A", strtotime($history['changed_at'])); ?></span>
+                        </div>
+                        <?php if (!empty($history['note'])) { ?>
+                            <p><?php echo nl2br(htmlspecialchars($history['note'])); ?></p>
+                        <?php } ?>
+                    </li>
+                <?php } ?>
+            </ol>
+        <?php } else { ?>
+            <p>No status changes have been recorded.</p>
+        <?php } ?>
+    </section>
 
     </div>
 
@@ -342,3 +448,7 @@ $booking_date = date(
 </body>
 
 </html>
+
+<?php
+mysqli_stmt_close($history_stmt);
+?>
