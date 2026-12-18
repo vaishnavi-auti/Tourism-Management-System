@@ -14,3 +14,5 @@
 .table-box tr:hover td { background:#f8fafc; }
 .delete-btn,.clear-search { display:inline-flex; align-items:center; min-height:36px; padding:7px 11px; border-radius:7px; text-decoration:none; font-size:13px; font-weight:750; }
 .delete-btn { color:#b91c1c; background:#fff1f2; }
+td form { display:inline; }
+button.delete-btn { border:0; cursor:pointer; font:inherit; }

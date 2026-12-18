@@ -10,6 +10,13 @@
 .booking-card-image img { width:100%; height:100%; object-fit:cover; }
 .booking-card-body { padding:22px; }
 .booking-card-heading span { color:#2563eb; font-size:11px; font-weight:800; letter-spacing:.8px; text-transform:uppercase; }
+.booking-card-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.booking-card-heading .booking-status { flex:none; color:#475569; font-size:11px; letter-spacing:0; text-transform:none; }
+.booking-card-heading .status-pending { color:#92400e; background:#fef3c7; }
+.booking-card-heading .status-confirmed { color:#166534; background:#dcfce7; }
+.booking-card-heading .status-rejected,.booking-card-heading .status-cancelled { color:#991b1b; background:#fee2e2; }
+.booking-card-heading .status-cancellation_requested { color:#9a3412; background:#ffedd5; }
+.booking-card-heading .status-completed { color:#1e40af; background:#dbeafe; }
 .booking-card-heading h2 { margin:5px 0 14px; color:#0f172a; font-size:21px; }
 .booking-details { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:0 0 16px; }
 .booking-details div { padding-right:8px; }
@@ -18,6 +25,15 @@
 .booking-contact { display:flex; flex-direction:column; padding-top:14px; border-top:1px solid #eef2f7; color:#64748b; font-size:13px; }
 .booking-contact span:first-child { color:#0f172a; font-weight:800; }
 .booking-message-copy { margin:12px 0 0; color:#64748b; font-size:13px; }
+.booking-admin-note { margin:12px 0 0; padding:11px 12px; color:#334155; background:#eff6ff; border-radius:8px; font-size:13px; }
+.booking-workflow-message { margin:0 0 20px; padding:13px 16px; border-radius:8px; font-weight:700; }
+.booking-workflow-message.success { color:#166534; background:#f0fdf4; border:1px solid #bbf7d0; }
+.booking-workflow-message.error { color:#991b1b; background:#fff1f2; border:1px solid #fecaca; }
+.booking-cancel-form { display:grid; gap:8px; margin-top:16px; padding-top:14px; border-top:1px solid #eef2f7; }
+.booking-cancel-form label { color:#64748b; font-size:12px; font-weight:750; }
+.booking-cancel-form input { min-width:0; padding:9px 11px; border:1px solid #cbd5e1; border-radius:7px; }
+.booking-cancel-form button { justify-self:start; padding:9px 12px; color:#b91c1c; background:#fff1f2; border:0; border-radius:7px; font-weight:750; cursor:pointer; }
+.booking-cancel-pending { margin:14px 0 0; color:#9a3412; font-size:13px; font-weight:750; }
 .bookings-empty { max-width:520px; margin:30px auto; text-align:center; }
 .empty-image { height:220px; margin-bottom:20px; border-radius:12px; background:linear-gradient(180deg,rgba(15,23,42,.05),rgba(15,23,42,.15)),url("../images/kerala.jpg") center/cover no-repeat; }
 .bookings-empty h2 { margin:0 0 8px; color:#0f172a; font-size:30px; }

@@ -6,14 +6,28 @@ include "config/database.php";
 $message = "";
 $message_type = "";
 
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+if (isset($_SESSION['contact_success'])) {
+    $message = $_SESSION['contact_success'];
+    $message_type = "success";
+    unset($_SESSION['contact_success']);
+}
+
 if (isset($_POST['submit'])) {
 
-    $name = trim($_POST['name']);
-    $email = trim($_POST['email']);
-    $subject = trim($_POST['subject']);
-    $message_text = trim($_POST['message']);
+    $name = isset($_POST['name']) && is_string($_POST['name']) ? trim($_POST['name']) : "";
+    $email = isset($_POST['email']) && is_string($_POST['email']) ? strtolower(trim($_POST['email'])) : "";
+    $subject = isset($_POST['subject']) && is_string($_POST['subject']) ? trim($_POST['subject']) : "";
+    $message_text = isset($_POST['message']) && is_string($_POST['message']) ? trim($_POST['message']) : "";
+    $csrf_token = $_POST['csrf_token'] ?? "";
 
-    if (empty($name) || empty($email) || empty($subject) || empty($message_text)) {
+    if (!is_string($csrf_token) || !hash_equals($_SESSION['csrf_token'], $csrf_token)) {
+        $message = "Your session expired. Refresh the page and submit the form again.";
+        $message_type = "error";
+    } elseif (empty($name) || empty($email) || empty($subject) || empty($message_text)) {
 
         $message = "Please fill all fields.";
         $message_type = "error";
@@ -23,6 +37,9 @@ if (isset($_POST['submit'])) {
         $message = "Please enter a valid email address.";
         $message_type = "error";
 
+    } elseif (strlen($name) > 100 || strlen($email) > 100 || strlen($subject) > 200 || strlen($message_text) > 5000) {
+        $message = "Please keep your name and email under 100 characters, subject under 200, and message under 5,000.";
+        $message_type = "error";
     } else {
 
         $sql = "INSERT INTO contact_messages (name, email, subject, message)
@@ -40,9 +57,10 @@ if (isset($_POST['submit'])) {
         );
 
         if (mysqli_stmt_execute($stmt)) {
-
-            $message = "Thank you! Your message has been submitted successfully.";
-            $message_type = "success";
+            mysqli_stmt_close($stmt);
+            $_SESSION['contact_success'] = "Thank you! Your message has been submitted successfully.";
+            header("Location: contact.php");
+            exit();
 
         } else {
 
@@ -184,6 +202,8 @@ if (isset($_POST['submit'])) {
 
                 <form method="POST" action="">
 
+                    <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
+
                     <label for="contact-name">Name</label>
 
                     <input
@@ -192,6 +212,7 @@ if (isset($_POST['submit'])) {
                         name="name"
                         placeholder="Enter your name"
                         autocomplete="name"
+                        maxlength="100"
                         required
                     >
 
@@ -204,6 +225,7 @@ if (isset($_POST['submit'])) {
                         name="email"
                         placeholder="Enter your email"
                         autocomplete="email"
+                        maxlength="100"
                         required
                     >
 
@@ -215,6 +237,7 @@ if (isset($_POST['submit'])) {
                         type="text"
                         name="subject"
                         placeholder="Enter subject"
+                        maxlength="200"
                         required
                     >
 
@@ -226,6 +249,7 @@ if (isset($_POST['submit'])) {
                         name="message"
                         rows="5"
                         placeholder="Enter your message"
+                        maxlength="5000"
                         required
                     ></textarea>
 

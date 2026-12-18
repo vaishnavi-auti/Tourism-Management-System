@@ -11,7 +11,7 @@ $featured_packages = mysqli_query($conn, "SELECT * FROM packages ORDER BY id DES
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TourismMS - Plan Your Next Journey</title>
     <link rel="stylesheet" href="css/style.css?v=20261211-ui4">
-    <link rel="stylesheet" href="css/index.css?v=20261211-ui4">
+    <link rel="stylesheet" href="css/index.css?v=20261215-hero">
 </head>
 <body>
 <header>

@@ -18,6 +18,8 @@
 .edit-btn,.delete-btn,.view-btn { display:inline-flex; align-items:center; min-height:36px; margin:2px; padding:7px 10px; border-radius:7px; text-decoration:none; font-size:13px; font-weight:750; }
 .edit-btn,.view-btn { color:#1d4ed8; background:#eff6ff; }
 .delete-btn { color:#b91c1c; background:#fff1f2; }
+.action-buttons form { display:inline; }
+button.delete-btn { border:0; cursor:pointer; font:inherit; }
 .delete-message { margin-bottom:16px; }
 .no-package-icon { width:52px; height:52px; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; color:#2563eb; background:#eff6ff; border-radius:12px; }
 .no-package-icon svg { width:26px; height:26px; fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; stroke-width:1.6; }

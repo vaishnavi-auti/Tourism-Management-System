@@ -4,7 +4,7 @@
     text-align: left;
     background:
         linear-gradient(90deg, rgba(15,23,42,.88) 0%, rgba(15,23,42,.68) 43%, rgba(15,23,42,.08) 82%),
-        url("../images/rajasthan.jpg") center 56%/cover no-repeat;
+        url("../images/tms.webp") center 56%/cover no-repeat;
 }
 .hero-inner { width: 100%; max-width: 1180px; margin: 0 auto; padding: 76px 24px; }
 .hero-content { max-width: 650px; }
@@ -88,7 +88,7 @@
     .home-cta { margin:48px 24px; }
 }
 @media (max-width: 620px) {
-    .hero { min-height: 540px; background:linear-gradient(90deg,rgba(15,23,42,.88),rgba(15,23,42,.48)),url("../images/rajasthan.jpg") center/cover no-repeat; }
+    .hero { min-height: 540px; background:linear-gradient(90deg,rgba(15,23,42,.88),rgba(15,23,42,.48)),url("../images/tms.webp") center/cover no-repeat; }
     .hero-inner { padding:56px 18px; }
     .hero-content h1 { font-size:44px; letter-spacing:-2px; }
     .hero-trust { gap:12px; justify-content:space-between; }
