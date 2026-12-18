@@ -11,14 +11,17 @@ if (!isset($_SESSION['admin_id'])) {
 }
 
 
-// Check user ID
-if (!isset($_GET['id']) || empty($_GET['id'])) {
-    header("Location: users.php");
-    exit();
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
-$user_id = intval($_GET['id']);
+$csrf_token = $_POST['csrf_token'] ?? "";
+$user_id = filter_var($_POST['id'] ?? null, FILTER_VALIDATE_INT);
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !is_string($csrf_token) || !hash_equals($_SESSION['csrf_token'], $csrf_token) || $user_id === false || $user_id < 1) {
+    header("Location: users.php?deleted=error");
+    exit();
+}
 
 // Delete user
 $sql = "DELETE FROM users WHERE id = ?";

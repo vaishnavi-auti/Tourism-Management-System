@@ -11,13 +11,16 @@ if (!isset($_SESSION['admin_id'])) {
     exit();
 }
 
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
 
 // ================= SEARCH =================
 
 $search = "";
 
 if (isset($_GET['search'])) {
-    $search = trim($_GET['search']);
+    $search = is_string($_GET['search']) ? trim($_GET['search']) : "";
 }
 
 
@@ -80,7 +83,7 @@ if ($search != "") {
 
     <link
         rel="stylesheet"
-        href="../css/admin-users.css?v=20261211-ui3"
+        href="../css/admin-users.css?v=20261215-functionality"
     >
 
 </head>
@@ -146,6 +149,11 @@ if ($search != "") {
 
         </div>
 
+        <?php if (isset($_GET['deleted'])) { ?>
+            <div class="user-delete-message <?php echo $_GET['deleted'] === 'success' ? 'success' : 'error'; ?>" role="status">
+                <?php echo $_GET['deleted'] === 'success' ? 'User deleted successfully.' : 'The user could not be deleted.'; ?>
+            </div>
+        <?php } ?>
 
 
         <!-- ================= SEARCH ================= -->
@@ -319,19 +327,18 @@ if ($search != "") {
                         <td>
 
                             <a
-                                href="view-user.php?id=<?php echo $user['id']; ?>"
+                                href="view-user.php?id=<?php echo (int)$user['id']; ?>"
                                 class="view-btn"
                             >
                                 View
                             </a>
 
 
-                            <a
-                                href="delete-user.php?id=<?php echo $user['id']; ?>"
-                                class="delete-btn"
-                            >
-                                Delete
-                            </a>
+                            <form method="POST" action="delete-user.php" onsubmit="return confirm('Delete this user account? Existing bookings will remain in the admin records.');">
+                                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
+                                <input type="hidden" name="id" value="<?php echo (int)$user['id']; ?>">
+                                <button type="submit" class="delete-btn">Delete</button>
+                            </form>
 
                         </td>
 

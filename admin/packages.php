@@ -13,15 +13,16 @@ if (!isset($_SESSION['admin_id'])) {
 
 }
 
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
 
 // ================= SEARCH =================
 
 $search = "";
 
 if (isset($_GET['search'])) {
-
-    $search = trim($_GET['search']);
-
+    $search = is_string($_GET['search']) ? trim($_GET['search']) : "";
 }
 
 
@@ -139,6 +140,14 @@ if ($search != "") {
 $delete_message = "";
 $delete_message_type = "";
 
+if (isset($_GET['created']) && $_GET['created'] === 'success') {
+    $delete_message = "Package added successfully.";
+    $delete_message_type = "success";
+} elseif (isset($_GET['updated']) && $_GET['updated'] === 'success') {
+    $delete_message = "Package updated successfully.";
+    $delete_message_type = "success";
+}
+
 if (isset($_GET['deleted'])) {
 
     if ($_GET['deleted'] == "success") {
@@ -191,7 +200,7 @@ if (isset($_GET['deleted'])) {
 
     <link
         rel="stylesheet"
-        href="../css/admin-packages.css?v=20261211-ui3"
+        href="../css/admin-packages.css?v=20261215-functionality"
     >
 
 </head>
@@ -295,9 +304,7 @@ if (isset($_GET['deleted'])) {
 
         <?php if ($delete_message != "") { ?>
 
-            <div
-                class="delete-message <?php echo $delete_message_type; ?>"
-            >
+            <div class="delete-message <?php echo htmlspecialchars($delete_message_type); ?>" role="status">
 
                 <?php echo htmlspecialchars($delete_message); ?>
 
@@ -557,9 +564,7 @@ if (isset($_GET['deleted'])) {
                                     <!-- EDIT -->
 
                                     <a
-                                        href="edit-package.php?id=<?php
-                                        echo $package['id'];
-                                        ?>"
+                                        href="edit-package.php?id=<?php echo (int)$package['id']; ?>"
                                         class="edit-btn"
                                     >
                                         Edit
@@ -569,14 +574,11 @@ if (isset($_GET['deleted'])) {
 
                                     <!-- DELETE -->
 
-                                    <a
-                                        href="delete-package.php?id=<?php
-                                        echo $package['id'];
-                                        ?>"
-                                        class="delete-btn"
-                                    >
-                                        Delete
-                                    </a>
+                                    <form method="POST" action="delete-package.php" onsubmit="return confirm('Delete this package? Bookings remain in the system.');">
+                                        <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
+                                        <input type="hidden" name="id" value="<?php echo (int)$package['id']; ?>">
+                                        <button type="submit" class="delete-btn">Delete</button>
+                                    </form>
 
 
                                 </div>

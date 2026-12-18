@@ -30,6 +30,13 @@ $booking_query = mysqli_query(
 $booking_data = mysqli_fetch_assoc($booking_query);
 $total_bookings = $booking_data['total_bookings'];
 
+$pending_booking_query = mysqli_query(
+    $conn,
+    "SELECT COUNT(*) AS pending_bookings FROM bookings WHERE status IN ('pending', 'cancellation_requested')"
+);
+$pending_booking_data = mysqli_fetch_assoc($pending_booking_query);
+$pending_bookings = (int)$pending_booking_data['pending_bookings'];
+
 
 // Count packages
 $package_query = mysqli_query(
@@ -71,7 +78,7 @@ $recent_users = mysqli_query($conn, "SELECT id, name, email, created_at FROM use
 
     <link rel="stylesheet" href="../css/style.css?v=20261211-ui3">
 
-    <link rel="stylesheet" href="../css/admin-dashboard.css?v=20261211-ui3">
+    <link rel="stylesheet" href="../css/admin-dashboard.css?v=20261215-workflow">
 
 </head>
 
@@ -113,6 +120,12 @@ $recent_users = mysqli_query($conn, "SELECT id, name, email, created_at FROM use
             Here's what's happening across your tourism platform.
         </p>
 
+        <?php if ($pending_bookings > 0) { ?>
+            <a class="dashboard-pending-alert" href="bookings.php?status=needs_review">
+                <strong><?php echo $pending_bookings; ?> booking<?php echo $pending_bookings === 1 ? '' : 's'; ?> need review</strong>
+                <span>Review new booking and cancellation requests →</span>
+            </a>
+        <?php } ?>
 
 
         <!-- ================= STATISTICS ================= -->
@@ -323,7 +336,7 @@ $recent_users = mysqli_query($conn, "SELECT id, name, email, created_at FROM use
                     <div class="recent-list">
                     <?php while ($booking = mysqli_fetch_assoc($recent_bookings)) { ?>
                         <a href="view-booking.php?id=<?php echo (int)$booking['id']; ?>" class="recent-row">
-                            <div><strong><?php echo htmlspecialchars($booking['package_name']); ?></strong><span><?php echo htmlspecialchars($booking['name']); ?></span></div>
+                            <div><strong><?php echo htmlspecialchars($booking['package_name']); ?></strong><span><?php echo htmlspecialchars($booking['name']); ?> · <?php echo htmlspecialchars(ucwords(str_replace('_', ' ', $booking['status']))); ?></span></div>
                             <time><?php echo date("d M", strtotime($booking['booking_date'])); ?></time>
                         </a>
                     <?php } ?>
