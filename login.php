@@ -5,35 +5,58 @@ include "config/database.php";
 $message = "";
 $email = "";
 
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+if (isset($_SESSION['registration_success'])) {
+    $message = $_SESSION['registration_success'];
+    unset($_SESSION['registration_success']);
+}
+
+if (isset($_GET['booking_required'])) {
+    $message = "Please sign in before booking a tour package.";
+}
+
 if (isset($_POST['login'])) {
-    $email = strtolower(trim($_POST['email']));
-    $password = $_POST['password'];
+    $email = isset($_POST['email']) && is_string($_POST['email']) ? strtolower(trim($_POST['email'])) : "";
+    $password = isset($_POST['password']) && is_string($_POST['password']) ? $_POST['password'] : "";
+    $csrf_token = $_POST['csrf_token'] ?? "";
 
-    $stmt = mysqli_prepare(
-        $conn,
-        "SELECT id, name, email, password FROM users WHERE email = ? LIMIT 1"
-    );
-    mysqli_stmt_bind_param($stmt, "s", $email);
-    mysqli_stmt_execute($stmt);
-    $result = mysqli_stmt_get_result($stmt);
+    if (!is_string($csrf_token) || !hash_equals($_SESSION['csrf_token'], $csrf_token)) {
+        $message = "Your session expired. Refresh the page and try again.";
+    } else {
+        $stmt = mysqli_prepare(
+            $conn,
+            "SELECT id, name, email, password FROM users WHERE email = ? LIMIT 1"
+        );
+        mysqli_stmt_bind_param($stmt, "s", $email);
+        mysqli_stmt_execute($stmt);
+        $result = mysqli_stmt_get_result($stmt);
 
-    if ($result && mysqli_num_rows($result) === 1) {
-        $user = mysqli_fetch_assoc($result);
+        if ($result && mysqli_num_rows($result) === 1) {
+            $user = mysqli_fetch_assoc($result);
 
-        if (password_verify($password, $user['password'])) {
-            $_SESSION['user_id'] = $user['id'];
-            $_SESSION['user_name'] = $user['name'];
-            $_SESSION['user_email'] = $user['email'];
-            header("Location: index.php");
-            exit();
+            if (password_verify($password, $user['password'])) {
+                session_regenerate_id(true);
+                unset($_SESSION['admin_id'], $_SESSION['admin_name'], $_SESSION['admin_email']);
+                $_SESSION['user_id'] = $user['id'];
+                $_SESSION['user_name'] = $user['name'];
+                $_SESSION['user_email'] = $user['email'];
+                if (isset($_SESSION['booking_package_after_login']) && is_string($_SESSION['booking_package_after_login'])) {
+                    $booking_package = $_SESSION['booking_package_after_login'];
+                    unset($_SESSION['booking_package_after_login']);
+                    header("Location: booking.php?package=" . rawurlencode($booking_package));
+                    exit();
+                }
+                header("Location: index.php");
+                exit();
+            }
         }
 
-        $message = "The password you entered is incorrect.";
-    } else {
-        $message = "No account was found with this email address.";
+        $message = "Invalid email address or password.";
+        mysqli_stmt_close($stmt);
     }
-
-    mysqli_stmt_close($stmt);
 }
 ?>
 <!DOCTYPE html>
@@ -79,6 +102,7 @@ if (isset($_POST['login'])) {
             <?php } ?>
 
             <form method="POST" class="login-form">
+                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
                 <div class="form-field">
                     <label for="email">Email address</label>
                     <input

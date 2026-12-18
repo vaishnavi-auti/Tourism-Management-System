@@ -11,4 +11,8 @@ if (!$conn) {
     die("Database Connection Failed: " . mysqli_connect_error());
 }
 
+if (!mysqli_set_charset($conn, "utf8mb4")) {
+    die("Database character set initialization failed: " . mysqli_error($conn));
+}
+
 ?>

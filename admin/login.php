@@ -6,51 +6,50 @@ include "../config/database.php";
 
 $message = "";
 
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
 if (isset($_POST['login'])) {
 
-    $email = trim($_POST['email']);
-    $password = $_POST['password'];
+    $email = isset($_POST['email']) && is_string($_POST['email']) ? strtolower(trim($_POST['email'])) : "";
+    $password = isset($_POST['password']) && is_string($_POST['password']) ? $_POST['password'] : "";
+    $csrf_token = $_POST['csrf_token'] ?? "";
 
-    $sql = "SELECT * FROM admins WHERE email = ?";
+    if (!is_string($csrf_token) || !hash_equals($_SESSION['csrf_token'], $csrf_token)) {
+        $message = "Your session expired. Refresh the page and try again.";
+    } else {
+        $sql = "SELECT * FROM admins WHERE email = ?";
 
-    $stmt = mysqli_prepare($conn, $sql);
+        $stmt = mysqli_prepare($conn, $sql);
 
-    mysqli_stmt_bind_param(
-        $stmt,
-        "s",
-        $email
-    );
+        mysqli_stmt_bind_param($stmt, "s", $email);
 
-    mysqli_stmt_execute($stmt);
+        mysqli_stmt_execute($stmt);
 
-    $result = mysqli_stmt_get_result($stmt);
+        $result = mysqli_stmt_get_result($stmt);
 
-    if (mysqli_num_rows($result) == 1) {
+        if ($result && mysqli_num_rows($result) === 1) {
 
-        $admin = mysqli_fetch_assoc($result);
+            $admin = mysqli_fetch_assoc($result);
 
-        if (password_verify($password, $admin['password'])) {
+            if (password_verify($password, $admin['password'])) {
 
-            $_SESSION['admin_id'] = $admin['id'];
-            $_SESSION['admin_name'] = $admin['name'];
-            $_SESSION['admin_email'] = $admin['email'];
+                session_regenerate_id(true);
+                unset($_SESSION['user_id'], $_SESSION['user_name'], $_SESSION['user_email']);
+                $_SESSION['admin_id'] = $admin['id'];
+                $_SESSION['admin_name'] = $admin['name'];
+                $_SESSION['admin_email'] = $admin['email'];
 
-            header("Location: dashboard.php");
-            exit();
+                header("Location: dashboard.php");
+                exit();
 
-        } else {
-
-            $message = "Invalid password!";
+            }
 
         }
-
-    } else {
-
-        $message = "Admin account not found!";
-
+        $message = "Invalid email address or password.";
+        mysqli_stmt_close($stmt);
     }
-
-    mysqli_stmt_close($stmt);
 }
 
 ?>
@@ -108,6 +107,8 @@ if (isset($_POST['login'])) {
 
 
         <form method="POST">
+
+            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
 
             <label>
                 Email Address

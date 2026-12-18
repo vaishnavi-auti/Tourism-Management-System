@@ -1,23 +1,39 @@
 <?php
 
+session_start();
 include "config/database.php";
 
 $message = "";
 $message_type = "error";
 
-if (isset($_POST['register'])) {
-    $name = trim($_POST['name']);
-    $email = strtolower(trim($_POST['email']));
-    $phone = trim($_POST['phone']);
-    $password = $_POST['password'];
-    $confirm_password = $_POST['confirm_password'];
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
 
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $message = "Please enter a valid email address.";
+if (isset($_SESSION['registration_success'])) {
+    $message = $_SESSION['registration_success'];
+    $message_type = "success";
+    unset($_SESSION['registration_success']);
+}
+
+if (isset($_POST['register'])) {
+    $name = isset($_POST['name']) && is_string($_POST['name']) ? trim($_POST['name']) : "";
+    $email = isset($_POST['email']) && is_string($_POST['email']) ? strtolower(trim($_POST['email'])) : "";
+    $phone = isset($_POST['phone']) && is_string($_POST['phone']) ? trim($_POST['phone']) : "";
+    $password = isset($_POST['password']) && is_string($_POST['password']) ? $_POST['password'] : "";
+    $confirm_password = isset($_POST['confirm_password']) && is_string($_POST['confirm_password']) ? $_POST['confirm_password'] : "";
+    $csrf_token = $_POST['csrf_token'] ?? "";
+
+    if (!is_string($csrf_token) || !hash_equals($_SESSION['csrf_token'], $csrf_token)) {
+        $message = "Your session expired. Refresh the page and submit the form again.";
+    } elseif ($name === "" || strlen($name) > 100) {
+        $message = "Please enter a name of 1 to 100 characters.";
+    } elseif (strlen($email) > 100 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $message = "Please enter a valid email address of 100 characters or fewer.";
     } elseif (!preg_match('/^[0-9]{10}$/', $phone)) {
         $message = "Please enter a valid 10-digit phone number.";
-    } elseif (strlen($password) < 8) {
-        $message = "Password must be at least 8 characters.";
+    } elseif (strlen($password) < 8 || strlen($password) > 72) {
+        $message = "Password must be between 8 and 72 characters.";
     } elseif ($password !== $confirm_password) {
         $message = "Passwords do not match!";
     } else {
@@ -32,12 +48,16 @@ if (isset($_POST['register'])) {
             $insert = mysqli_prepare($conn, "INSERT INTO users (name, email, phone, password) VALUES (?, ?, ?, ?)");
             mysqli_stmt_bind_param($insert, "ssss", $name, $email, $phone, $hashed_password);
             if (mysqli_stmt_execute($insert)) {
-                $message = "Registration successful! You can now log in.";
-                $message_type = "success";
+                mysqli_stmt_close($insert);
+                $_SESSION['registration_success'] = "Registration successful! You can now log in.";
+                header("Location: login.php");
+                exit();
             } else {
                 $message = "Registration failed!";
             }
+            mysqli_stmt_close($insert);
         }
+        mysqli_stmt_close($check);
     }
 }
 ?>
@@ -99,13 +119,15 @@ if (isset($_POST['register'])) {
         <?php if ($message != "") { ?>
 
             <div class="register-alert <?php echo htmlspecialchars($message_type); ?>" role="status">
-                <?php echo $message; ?>
+                <?php echo htmlspecialchars($message); ?>
             </div>
 
         <?php } ?>
 
 
         <form method="POST">
+
+            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($_SESSION['csrf_token']); ?>">
 
             <label for="register-name">Full Name</label>
 
@@ -114,6 +136,8 @@ if (isset($_POST['register'])) {
                 type="text"
                 name="name"
                 placeholder="Enter your name"
+                maxlength="100"
+                maxlength="100"
                 required
             >
 
@@ -125,6 +149,7 @@ if (isset($_POST['register'])) {
                 type="email"
                 name="email"
                 placeholder="Enter your email"
+                maxlength="100"
                 required
             >
 
@@ -136,6 +161,9 @@ if (isset($_POST['register'])) {
                 type="text"
                 name="phone"
                 placeholder="Enter phone number"
+                maxlength="10"
+                pattern="[0-9]{10}"
+                inputmode="numeric"
                 required
             >
 
@@ -147,6 +175,8 @@ if (isset($_POST['register'])) {
                     type="password"
                     name="password"
                     placeholder="At least 8 characters"
+                    minlength="8"
+                    maxlength="72"
                     autocomplete="new-password"
                     required
                 >
@@ -161,6 +191,8 @@ if (isset($_POST['register'])) {
                     type="password"
                     name="confirm_password"
                     placeholder="Re-enter your password"
+                    minlength="8"
+                    maxlength="72"
                     autocomplete="new-password"
                     required
                 >
